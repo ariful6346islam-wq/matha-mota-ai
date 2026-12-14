@@ -37,7 +37,9 @@ const I18N = {
     notif_hint: 'নোটিফিকেশন পেতে রিমাইন্ডার ট্যাবে "অনুমতি দিন" চাপুন।',
     img_ok: 'ঠিক আছে, ছবিটা বানাচ্ছি।', img_making: 'ছবি বানাচ্ছি… (১৫-৯০ সেকেন্ড লাগতে পারে)', img_save: 'সেভ', img_regen: '🔄 ছবিটা আবার বানাও',
     img_err_load: 'ছবি লোড হয়নি', img_paid: 'Gemini-র ছবি বানানো বিনামূল্যে নেই (বিলিং লাগে)। সেটিংসে "বিনামূল্যে" সেবা বেছে নিন।',
-    img_timeout: 'ছবি বানাতে বেশি সময় লাগছে। আবার চেষ্টা করুন।', img_fail: 'ছবি বানানো যায়নি'
+    img_timeout: 'ছবি বানাতে বেশি সময় লাগছে। আবার চেষ্টা করুন।', img_fail: 'ছবি বানানো যায়নি',
+    img_saved: 'ডাউনলোড হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন',
+    img_save_manual: 'নিজে নিজে সেভ হয়নি। খোলা ছবিতে আঙুল চেপে ধরে "ছবি ডাউনলোড করুন" চাপুন।'
   },
   en: {
     nav_chat: 'Chat', nav_planner: 'Planner', nav_reminders: 'Reminders', nav_memory: 'Memory', nav_phone: 'Phone', nav_settings: 'Settings',
@@ -85,6 +87,8 @@ const I18N = {
     img_ok: 'OK, creating the picture.', img_making: 'Creating the picture… (15-90 seconds)', img_save: 'Save', img_regen: '🔄 Create it again',
     img_err_load: 'Picture failed to load', img_paid: 'Gemini image generation is not free (billing required). Choose the free service in Settings.',
     img_timeout: 'Picture is taking too long. Try again.', img_fail: 'Could not create the picture',
+    img_saved: 'Downloaded — check your phone\'s Downloads folder',
+    img_save_manual: 'Could not save automatically. Press and hold the opened picture and tap "Download image".',
     st_imggen: 'Image creation', st_imgprov: 'Image service', st_prov_free: 'Free (Pollinations)', st_prov_gemini: 'Gemini (billing required)', st_imgmodel: 'Gemini image model',
     st_imghint: 'The free service can be slow, add a watermark or stop working suddenly. Your picture description is sent to Pollinations servers. Gemini image models are not in the free tier; you need billing enabled at Google.'
   }
@@ -536,6 +540,42 @@ async function makeImage(msg) {
   renderChat();
 }
 
+async function saveImage(m) {
+  const src = imgCache[m.ts] || (m.gen && m.gen.url) || '';
+  if (!src) return;
+  let blob = null;
+  try {
+    const r = await fetch(src, { mode: 'cors' });
+    if (!r.ok) throw new Error('http ' + r.status);
+    blob = await r.blob();
+  } catch (e) { blob = null; }
+  if (!blob || !/^image\//.test(blob.type)) {
+    // Could not fetch the file itself: open the picture so it can be long-pressed and saved.
+    toast(t('img_save_manual'), 7000);
+    if (!src.startsWith('data:')) window.open(src, '_blank', 'noopener');
+    return;
+  }
+  const ext = blob.type.indexOf('png') >= 0 ? 'png' : blob.type.indexOf('webp') >= 0 ? 'webp' : 'jpg';
+  const name = 'matha-mota-' + m.ts + '.' + ext;
+  try {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast(t('img_saved'), 5000);
+    return;
+  } catch (e) { /* try the share sheet */ }
+  try {
+    const file = new File([blob], name, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  toast(t('img_save_manual'), 7000);
+}
+
 /* ---------- Photo (v1.1) ---------- */
 let pendingImage = null; // { mime, data (base64), url (data URL for preview) }
 
@@ -947,17 +987,7 @@ function init() {
     if (b.dataset.act === 'speak') speak(m.text);
     if (b.dataset.act === 'copy') copyText(m.text);
     if (b.dataset.act === 'regen' && m.gen) makeImage(m);
-    if (b.dataset.act === 'save' && m.gen) {
-      const src = imgCache[m.ts] || m.gen.url || '';
-      if (!src) return;
-      if (src.startsWith('data:')) {
-        const aEl = document.createElement('a');
-        aEl.href = src; aEl.download = 'matha-mota-' + m.ts + '.png';
-        document.body.appendChild(aEl); aEl.click(); aEl.remove();
-      } else {
-        window.open(src, '_blank', 'noopener');
-      }
-    }
+    if (b.dataset.act === 'save' && m.gen) saveImage(m);
   });
 
   // Planner
