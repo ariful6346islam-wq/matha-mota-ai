@@ -205,3 +205,9 @@ label.check { display: flex; align-items: center; gap: 10px; color: var(--text);
 .img-preview { position: relative; align-self: flex-start; margin: 4px 14px 8px; flex: 0 0 auto; }
 .img-preview img { height: 64px; max-width: 120px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
 .img-preview button { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--danger); color: #fff; font-size: .8rem; line-height: 1; }
+
+/* Generated images + smart actions (v1.2) */
+.gen { margin-top: 8px; }
+.gen-img { max-width: 100%; border-radius: 12px; display: block; border: 1px solid var(--line); }
+.gen-load { color: var(--muted); font-size: .88rem; animation: blink 1.2s infinite; }
+.gen .sub { margin-bottom: 4px; }

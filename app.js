@@ -31,7 +31,13 @@ const I18N = {
     already_installed: 'অ্যাপ আগেই ইনস্টল করা আছে', install_manual: 'Chrome-এর ⋮ মেনু → "Add to Home screen" বা "Install app" চাপুন', installed: 'ইনস্টল হয়েছে 🎉',
     bad_number: 'সঠিক নম্বর দিন', bad_mail: 'সঠিক ইমেইল দিন', empty_q: 'আগে কিছু লিখুন',
     battery: 'ব্যাটারি', online: 'অনলাইন', offline: 'অফলাইন', conn: 'সংযোগ', default_voice: 'স্বয়ংক্রিয়',
-    img_default: 'এই ছবিটা সম্পর্কে বলো', img_err: 'ছবি খোলা যায়নি', img_big: 'ছবি অনেক বড় (সর্বোচ্চ ২০ MB)', img_notimg: 'শুধু ছবি বাছুন', img_sent: 'ছবি'
+    img_default: 'এই ছবিটা সম্পর্কে বলো', img_err: 'ছবি খোলা যায়নি', img_big: 'ছবি অনেক বড় (সর্বোচ্চ ২০ MB)', img_notimg: 'শুধু ছবি বাছুন', img_sent: 'ছবি',
+    chip5: 'একটি পাহাড়ের উপর সূর্যোদয়ের ছবি বানাও', chip6: 'কাল সকাল ৮টায় ওষুধ খেতে মনে করাও',
+    act_bad: 'কাজটি করা যায়নি (তথ্য অসম্পূর্ণ)', act_rem: 'রিমাইন্ডার সেট করেছি', act_mem: 'স্মৃতিতে সেভ করেছি', act_task: 'প্ল্যানারে যোগ করেছি',
+    notif_hint: 'নোটিফিকেশন পেতে রিমাইন্ডার ট্যাবে "অনুমতি দিন" চাপুন।',
+    img_ok: 'ঠিক আছে, ছবিটা বানাচ্ছি।', img_making: 'ছবি বানাচ্ছি… (১৫-৯০ সেকেন্ড লাগতে পারে)', img_save: 'সেভ', img_regen: '🔄 ছবিটা আবার বানাও',
+    img_err_load: 'ছবি লোড হয়নি', img_paid: 'Gemini-র ছবি বানানো বিনামূল্যে নেই (বিলিং লাগে)। সেটিংসে "বিনামূল্যে" সেবা বেছে নিন।',
+    img_timeout: 'ছবি বানাতে বেশি সময় লাগছে। আবার চেষ্টা করুন।', img_fail: 'ছবি বানানো যায়নি'
   },
   en: {
     nav_chat: 'Chat', nav_planner: 'Planner', nav_reminders: 'Reminders', nav_memory: 'Memory', nav_phone: 'Phone', nav_settings: 'Settings',
@@ -72,7 +78,15 @@ const I18N = {
     already_installed: 'App is already installed', install_manual: 'Tap Chrome ⋮ menu → "Add to Home screen" or "Install app"', installed: 'Installed 🎉',
     bad_number: 'Enter a valid number', bad_mail: 'Enter a valid email', empty_q: 'Type something first',
     battery: 'Battery', online: 'Online', offline: 'Offline', conn: 'Connection', default_voice: 'Automatic',
-    img_default: 'Tell me about this photo', img_err: 'Could not open the photo', img_big: 'Photo is too large (max 20 MB)', img_notimg: 'Please pick an image', img_sent: 'Photo'
+    img_default: 'Tell me about this photo', img_err: 'Could not open the photo', img_big: 'Photo is too large (max 20 MB)', img_notimg: 'Please pick an image', img_sent: 'Photo',
+    chip5: 'Create a picture of a sunrise over a mountain', chip6: 'Remind me tomorrow at 8 AM to take my medicine',
+    act_bad: 'Could not do that (missing details)', act_rem: 'Reminder set', act_mem: 'Saved to memory', act_task: 'Added to planner',
+    notif_hint: 'To get notifications, tap "Allow" in the Reminders tab.',
+    img_ok: 'OK, creating the picture.', img_making: 'Creating the picture… (15-90 seconds)', img_save: 'Save', img_regen: '🔄 Create it again',
+    img_err_load: 'Picture failed to load', img_paid: 'Gemini image generation is not free (billing required). Choose the free service in Settings.',
+    img_timeout: 'Picture is taking too long. Try again.', img_fail: 'Could not create the picture',
+    st_imggen: 'Image creation', st_imgprov: 'Image service', st_prov_free: 'Free (Pollinations)', st_prov_gemini: 'Gemini (billing required)', st_imgmodel: 'Gemini image model',
+    st_imghint: 'The free service can be slow, add a watermark or stop working suddenly. Your picture description is sent to Pollinations servers. Gemini image models are not in the free tier; you need billing enabled at Google.'
   }
 };
 
@@ -89,7 +103,8 @@ const LS = {
 
 const DEFAULTS = {
   lang: 'bn', theme: 'dark', apiKey: '', model: 'gemini-2.5-flash',
-  autoSpeak: false, rate: 1, recLang: 'bn-BD', voiceURI: '', useMemory: true
+  autoSpeak: false, rate: 1, recLang: 'bn-BD', voiceURI: '', useMemory: true,
+  imgProvider: 'pollinations', imgModel: 'gemini-3.1-flash-lite-image'
 };
 let settings = Object.assign({}, DEFAULTS, LS.get('mm_settings', {}));
 let chat = LS.get('mm_chat', []);
@@ -100,6 +115,7 @@ if (!Array.isArray(chat)) chat = [];
 if (!Array.isArray(memories)) memories = [];
 if (!Array.isArray(reminders)) reminders = [];
 if (!Array.isArray(tasks)) tasks = [];
+chat.forEach((m) => { if (m && m.gen && m.gen.state === 'loading') { m.gen.state = 'error'; m.gen.err = ''; } });
 
 const saveSettings = () => LS.set('mm_settings', settings);
 const saveChat = () => { if (chat.length > 100) chat = chat.slice(-100); LS.set('mm_chat', chat); };
@@ -212,7 +228,7 @@ let busy = false;
 function renderChips() {
   const box = $('#chips');
   box.innerHTML = '';
-  ['chip1', 'chip2', 'chip3', 'chip4'].forEach((k) => {
+  ['chip1', 'chip2', 'chip5', 'chip6', 'chip3', 'chip4'].forEach((k) => {
     const b = el('button', null, t(k));
     b.type = 'button';
     b.onclick = () => send(t(k));
@@ -223,6 +239,36 @@ function scrollChat() {
   const m = $('#messages');
   requestAnimationFrame(() => { m.scrollTop = m.scrollHeight; });
 }
+const imgCache = {}; // generated images kept only while the app is open (by message timestamp)
+
+function genBlock(m, i) {
+  const box = el('div', 'gen');
+  const g = m.gen;
+  const src = imgCache[m.ts] || (g.state === 'ready' ? g.url || '' : '');
+  if (g.state === 'loading') {
+    box.appendChild(el('div', 'gen-load', '🎨 ' + t('img_making')));
+  } else if (g.state === 'ready' && src) {
+    const im = document.createElement('img');
+    im.className = 'gen-img';
+    im.alt = g.prompt;
+    im.onerror = () => { g.state = 'error'; g.err = t('img_err_load'); delete imgCache[m.ts]; saveChat(); renderChat(); };
+    im.src = src;
+    box.appendChild(im);
+    const a = el('div', 'msg-actions');
+    const sv = el('button', null, '⬇ ' + t('img_save')); sv.type = 'button'; sv.dataset.act = 'save'; sv.dataset.i = i;
+    const rg = el('button', null, t('img_regen')); rg.type = 'button'; rg.dataset.act = 'regen'; rg.dataset.i = i;
+    a.append(sv, rg);
+    box.appendChild(a);
+  } else {
+    if (g.err) box.appendChild(el('div', 'sub', '⚠️ ' + g.err));
+    const a = el('div', 'msg-actions');
+    const rg = el('button', null, t('img_regen')); rg.type = 'button'; rg.dataset.act = 'regen'; rg.dataset.i = i;
+    a.appendChild(rg);
+    box.appendChild(a);
+  }
+  return box;
+}
+
 function renderChat() {
   const box = $('#messages');
   box.innerHTML = '';
@@ -235,6 +281,7 @@ function renderChat() {
     const d = el('div', 'msg ' + (m.role === 'user' ? 'user' : 'ai'));
     d.innerHTML = fmt((m.hasImage ? '📷 ' : '') + m.text);
     if (m.role !== 'user') {
+      if (m.gen) d.appendChild(genBlock(m, i));
       const a = el('div', 'msg-actions');
       const sp = el('button', null, '🔊'); sp.type = 'button'; sp.dataset.act = 'speak'; sp.dataset.i = i;
       const cp = el('button', null, '📋'); cp.type = 'button'; cp.dataset.act = 'copy'; cp.dataset.i = i;
@@ -260,10 +307,20 @@ function errorBubble(msg) {
 }
 
 function buildSystem() {
-  const now = new Date().toLocaleString(locale(), { dateStyle: 'full', timeStyle: 'short' });
+  const d = new Date();
+  const now = d.toLocaleString(locale(), { dateStyle: 'full', timeStyle: 'short' });
+  const iso = toLocalInput(d.getTime());
+  const wd = d.toLocaleDateString('en-US', { weekday: 'long' });
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* ignore */ }
   let s = 'You are MATHA MOTA AI, a friendly and smart personal assistant inside a mobile app. ' +
     'Reply in the same language the user writes in (Bengali or English). If the user writes Bengali, answer in natural, simple Bengali. ' +
-    'Keep answers concise and easy to read on a phone. If the user sends a photo, look at it carefully and answer about what you see. Current date and time: ' + now + '.';
+    'Keep answers concise and easy to read on a phone. If the user sends a photo, look at it carefully and answer about what you see. ' +
+    'Current date and time: ' + now + '. Current local date/time in ISO form: ' + iso + ' (' + wd + (tz ? ', timezone ' + tz : '') + '). ' +
+    'You have tools. Call create_reminder when the user asks to be reminded of something (work out the exact future date and time from the current time; if the time is unclear, ask the user instead of guessing). ' +
+    'Call save_memory only when the user explicitly asks you to remember something about them. Call add_task when the user wants a task or to-do added to their planner. ' +
+    'Call generate_image when the user asks you to create, draw, generate or make an image, picture, photo, logo, poster or illustration; write its prompt in English with rich visual detail, translating from Bengali if needed. ' +
+    'Never claim you did one of these things unless you called the tool. You may add a short friendly sentence in the user\'s language along with a tool call.';
   if (settings.useMemory && memories.length) {
     s += '\nThings the user saved for you to remember (use only when relevant):\n' +
       memories.slice(0, 40).map((m) => '- [' + m.type + '] ' + m.text).join('\n');
@@ -277,16 +334,69 @@ function buildContents(img) {
   return list;
 }
 
-async function askGemini(contents, system) {
+const TOOLS = [{
+  functionDeclarations: [
+    {
+      name: 'create_reminder',
+      description: 'Create a reminder that notifies the user at a specific future local date and time.',
+      parameters: {
+        type: 'object',
+        properties: {
+          title: { type: 'string', description: 'Short reminder text in the user\'s language' },
+          datetime: { type: 'string', description: 'Local date and time as YYYY-MM-DDTHH:MM (24-hour), in the future' }
+        },
+        required: ['title', 'datetime']
+      }
+    },
+    {
+      name: 'save_memory',
+      description: 'Save something the user explicitly asked you to remember about them.',
+      parameters: {
+        type: 'object',
+        properties: {
+          text: { type: 'string', description: 'The thing to remember, in the user\'s language' },
+          type: { type: 'string', enum: ['pref', 'note'], description: 'pref for a preference, note for a general note' }
+        },
+        required: ['text', 'type']
+      }
+    },
+    {
+      name: 'add_task',
+      description: 'Add a to-do task to the user\'s daily planner.',
+      parameters: {
+        type: 'object',
+        properties: {
+          text: { type: 'string', description: 'Task text in the user\'s language' },
+          date: { type: 'string', description: 'Date as YYYY-MM-DD' },
+          time: { type: 'string', description: 'Optional time as HH:MM (24-hour)' }
+        },
+        required: ['text', 'date']
+      }
+    },
+    {
+      name: 'generate_image',
+      description: 'Generate a new image from a description. Use when the user asks to create, draw or make a picture.',
+      parameters: {
+        type: 'object',
+        properties: { prompt: { type: 'string', description: 'Detailed visual description in English' } },
+        required: ['prompt']
+      }
+    }
+  ]
+}];
+
+async function askGemini(contents, system, withTools) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 45000);
+  const body = { systemInstruction: { parts: [{ text: system }] }, contents };
+  if (withTools) body.tools = TOOLS;
   let res;
   try {
     res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(settings.model.trim()) + ':generateContent', {
       method: 'POST',
       signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': settings.apiKey.trim() },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents })
+      body: JSON.stringify(body)
     });
   } catch (e) {
     clearTimeout(timer);
@@ -304,13 +414,126 @@ async function askGemini(contents, system) {
     throw new Error(t('err_generic') + ' (' + res.status + ') ' + msg.slice(0, 120));
   }
   const cand = data && data.candidates && data.candidates[0];
-  const parts = cand && cand.content && cand.content.parts;
-  const text = parts ? parts.map((p) => p.text || '').join('').trim() : '';
-  if (!text) {
+  const parts = (cand && cand.content && cand.content.parts) || [];
+  let text = '';
+  const calls = [];
+  parts.forEach((p) => {
+    if (p.text && !p.thought) text += p.text;
+    const fc = p.functionCall || p.function_call;
+    if (fc && fc.name) calls.push({ name: fc.name, args: fc.args || {} });
+  });
+  text = text.trim();
+  if (!text && !calls.length) {
     if ((data && data.promptFeedback && data.promptFeedback.blockReason) || (cand && cand.finishReason === 'SAFETY')) throw new Error(t('err_blocked'));
     throw new Error(t('err_empty'));
   }
-  return text;
+  return { text, calls };
+}
+
+/* ---------- Smart actions from chat (v1.2) ---------- */
+function runAction(c) {
+  const a = c.args || {};
+  try {
+    if (c.name === 'create_reminder') {
+      const title = String(a.title || '').trim().slice(0, 200);
+      const at = new Date(String(a.datetime || '').replace(' ', 'T')).getTime();
+      if (!title || isNaN(at)) return '⚠️ ' + t('act_bad');
+      if (at <= Date.now()) return '⚠️ ' + t('rm_past');
+      reminders.push({ id: uid(), title, at, done: false, notified: false });
+      saveRem();
+      renderReminders();
+      let msg = '⏰ ' + t('act_rem') + ': ' + title + ' — ' + fmtDate(at);
+      if ('Notification' in window && Notification.permission === 'default') msg += '\n' + t('notif_hint');
+      return msg;
+    }
+    if (c.name === 'save_memory') {
+      const text = String(a.text || '').trim().slice(0, 500);
+      if (!text) return '⚠️ ' + t('act_bad');
+      memories.push({ id: uid(), type: a.type === 'pref' ? 'pref' : 'note', text, ts: Date.now() });
+      saveMem();
+      renderMemory();
+      return '🧠 ' + t('act_mem') + ': ' + text;
+    }
+    if (c.name === 'add_task') {
+      const text = String(a.text || '').trim().slice(0, 200);
+      if (!text) return '⚠️ ' + t('act_bad');
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(String(a.date || '')) ? a.date : todayStr();
+      const time = /^\d{2}:\d{2}$/.test(String(a.time || '')) ? a.time : '';
+      tasks.push({ id: uid(), text, time, date, done: false });
+      saveTasks();
+      renderPlanner();
+      return '✅ ' + t('act_task') + ': ' + text + ' (' + date + (time ? ' ' + time : '') + ')';
+    }
+  } catch (e) { /* fall through */ }
+  return '⚠️ ' + t('act_bad');
+}
+
+/* ---------- Image creation (v1.2) ---------- */
+function genPollinations(prompt) {
+  return new Promise((resolve, reject) => {
+    if (!navigator.onLine) { reject(new Error(t('err_offline'))); return; }
+    const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) +
+      '?width=1024&height=1024&nologo=true&seed=' + Math.floor(Math.random() * 1000000);
+    const im = new Image();
+    const to = setTimeout(() => { im.onload = null; im.onerror = null; reject(new Error(t('img_timeout'))); }, 90000);
+    im.onload = () => { clearTimeout(to); resolve(url); };
+    im.onerror = () => { clearTimeout(to); reject(new Error(t('img_fail') + ' (Pollinations)')); };
+    im.src = url;
+  });
+}
+async function genGeminiImage(prompt) {
+  if (!settings.apiKey.trim()) throw new Error(t('no_key'));
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 90000);
+  let res;
+  try {
+    res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(settings.imgModel.trim()) + ':generateContent', {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': settings.apiKey.trim() },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] })
+    });
+  } catch (e) {
+    clearTimeout(timer);
+    if (e && e.name === 'AbortError') throw new Error(t('img_timeout'));
+    throw new Error(navigator.onLine ? t('err_network') : t('err_offline'));
+  }
+  clearTimeout(timer);
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* ignore */ }
+  if (!res.ok) {
+    const msg = (data && data.error && data.error.message) || '';
+    if (res.status === 429 || res.status === 403 || /billing|free tier|quota/i.test(msg)) throw new Error(t('img_paid'));
+    if (res.status === 404) throw new Error(t('err_model'));
+    throw new Error(t('img_fail') + ' (' + res.status + ') ' + msg.slice(0, 100));
+  }
+  const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+  for (const p of parts) {
+    const inl = p.inlineData || p.inline_data;
+    if (inl && inl.data) return 'data:' + (inl.mimeType || inl.mime_type || 'image/png') + ';base64,' + inl.data;
+  }
+  throw new Error(t('img_fail'));
+}
+async function makeImage(msg) {
+  msg.gen.state = 'loading';
+  msg.gen.err = '';
+  renderChat();
+  try {
+    if (settings.imgProvider === 'gemini') {
+      imgCache[msg.ts] = await genGeminiImage(msg.gen.prompt);
+      delete msg.gen.url;
+    } else {
+      const url = await genPollinations(msg.gen.prompt);
+      imgCache[msg.ts] = url;
+      msg.gen.url = url;
+    }
+    msg.gen.state = 'ready';
+  } catch (e) {
+    msg.gen.state = 'error';
+    msg.gen.err = e.message || t('img_fail');
+  }
+  saveChat();
+  renderChat();
 }
 
 /* ---------- Photo (v1.1) ---------- */
@@ -384,13 +607,25 @@ async function send(text) {
   setState('thinking');
   showTyping();
   try {
-    const reply = await askGemini(buildContents(img), buildSystem());
-    chat.push({ role: 'model', text: reply, ts: Date.now() });
+    const r = await askGemini(buildContents(img), buildSystem(), true);
+    const notes = [];
+    let genReq = '';
+    r.calls.forEach((c) => {
+      if (c.name === 'generate_image') genReq = String((c.args && c.args.prompt) || '').trim().slice(0, 900);
+      else notes.push(runAction(c));
+    });
+    let out = [r.text].concat(notes).filter(Boolean).join('\n\n');
+    if (!out && genReq) out = '🎨 ' + t('img_ok');
+    if (!out) throw new Error(t('err_empty'));
+    const msg = { role: 'model', text: out, ts: Date.now() };
+    if (genReq) msg.gen = { prompt: genReq, state: 'loading' };
+    chat.push(msg);
     saveChat();
     hideTyping();
     renderChat();
     setState('idle');
-    if (settings.autoSpeak) speak(reply);
+    if (settings.autoSpeak) speak(out);
+    if (genReq) makeImage(msg);
   } catch (e) {
     chat.pop();
     saveChat();
@@ -499,7 +734,7 @@ let warnedBn = false;
 function speak(text) {
   if (!('speechSynthesis' in window)) { toast(t('no_tts')); return; }
   stopSpeak();
-  const clean = String(text).replace(/```[\s\S]*?```/g, ' ').replace(/https?:\/\/\S+/g, ' ').replace(/[*`#_>]/g, '').trim();
+  const clean = String(text).replace(/```[\s\S]*?```/g, ' ').replace(/https?:\/\/\S+/g, ' ').replace(/[*`#_>]/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').trim();
   if (!clean) return;
   const u = new SpeechSynthesisUtterance(clean);
   const bn = hasBn(clean);
@@ -667,6 +902,8 @@ function loadSettingsUI() {
   $('#stTheme').value = settings.theme;
   $('#apiKey').value = settings.apiKey;
   $('#stModel').value = settings.model;
+  $('#stImgProv').value = settings.imgProvider;
+  $('#stImgModel').value = settings.imgModel;
   $('#stUseMem').checked = !!settings.useMemory;
   $('#stAutoSpeak').checked = !!settings.autoSpeak;
   $('#stRate').value = settings.rate;
@@ -709,6 +946,18 @@ function init() {
     if (!m) return;
     if (b.dataset.act === 'speak') speak(m.text);
     if (b.dataset.act === 'copy') copyText(m.text);
+    if (b.dataset.act === 'regen' && m.gen) makeImage(m);
+    if (b.dataset.act === 'save' && m.gen) {
+      const src = imgCache[m.ts] || m.gen.url || '';
+      if (!src) return;
+      if (src.startsWith('data:')) {
+        const aEl = document.createElement('a');
+        aEl.href = src; aEl.download = 'matha-mota-' + m.ts + '.png';
+        document.body.appendChild(aEl); aEl.click(); aEl.remove();
+      } else {
+        window.open(src, '_blank', 'noopener');
+      }
+    }
   });
 
   // Planner
@@ -800,6 +1049,8 @@ function init() {
   $('#apiKey').oninput = (e) => { settings.apiKey = e.target.value.trim(); saveSettings(); };
   $('#keyToggle').onclick = () => { const i = $('#apiKey'); i.type = i.type === 'password' ? 'text' : 'password'; };
   $('#stModel').oninput = (e) => { settings.model = e.target.value.trim() || DEFAULTS.model; saveSettings(); };
+  $('#stImgProv').onchange = (e) => { settings.imgProvider = e.target.value; saveSettings(); };
+  $('#stImgModel').oninput = (e) => { settings.imgModel = e.target.value.trim() || DEFAULTS.imgModel; saveSettings(); };
   $('#stUseMem').onchange = (e) => { settings.useMemory = e.target.checked; saveSettings(); };
   $('#stAutoSpeak').onchange = (e) => { settings.autoSpeak = e.target.checked; saveSettings(); };
   $('#stRate').oninput = (e) => { settings.rate = Number(e.target.value); $('#stRateVal').textContent = settings.rate.toFixed(1); saveSettings(); };

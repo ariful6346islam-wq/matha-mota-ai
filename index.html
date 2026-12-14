@@ -173,6 +173,18 @@
     </div>
 
     <div class="card">
+      <h3 data-i18n="st_imggen">ছবি বানানো</h3>
+      <label data-i18n="st_imgprov">ছবি বানানোর সেবা</label>
+      <select id="stImgProv">
+        <option value="pollinations" data-i18n="st_prov_free">বিনামূল্যে (Pollinations)</option>
+        <option value="gemini" data-i18n="st_prov_gemini">Gemini (বিলিং লাগে)</option>
+      </select>
+      <label data-i18n="st_imgmodel">Gemini ছবির মডেল</label>
+      <input id="stImgModel" type="text" autocapitalize="off" spellcheck="false">
+      <p class="hint" data-i18n="st_imghint">বিনামূল্যের সেবা ধীর হতে পারে, জলছাপ দিতে পারে বা হঠাৎ বন্ধ হয়ে যেতে পারে। এতে ছবির বর্ণনা Pollinations সার্ভারে যায়। Gemini-র ছবির মডেল বিনামূল্যের তালিকায় নেই, ব্যবহার করতে Google-এ বিলিং চালু করতে হয়।</p>
+    </div>
+
+    <div class="card">
       <h3 data-i18n="st_voice">ভয়েস</h3>
       <label class="check"><input id="stAutoSpeak" type="checkbox"> <span data-i18n="st_autospeak">উত্তর নিজে নিজে পড়ে শোনাও</span></label>
       <label><span data-i18n="st_rate">কথার গতি</span>: <b id="stRateVal">1.0</b></label>
@@ -199,7 +211,7 @@
       <button id="clearAll" class="btn danger small" type="button" data-i18n="st_clearall">সব লোকাল ডেটা মুছুন</button>
     </div>
 
-    <p class="hint center">MATHA MOTA AI · v1.1</p>
+    <p class="hint center">MATHA MOTA AI · v1.2</p>
   </section>
 
 </main>
