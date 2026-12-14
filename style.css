@@ -200,3 +200,8 @@ label.check { display: flex; align-items: center; gap: 10px; color: var(--text);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Photo preview (v1.1) */
+.img-preview { position: relative; align-self: flex-start; margin: 4px 14px 8px; flex: 0 0 auto; }
+.img-preview img { height: 64px; max-width: 120px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.img-preview button { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--danger); color: #fff; font-size: .8rem; line-height: 1; }

@@ -30,7 +30,8 @@ const I18N = {
     cleared: 'মুছে ফেলা হয়েছে', del: 'মুছুন', key_ok: 'API Key ঠিক আছে ✅', storage_full: 'ফোনের স্টোরেজ ভরে গেছে',
     already_installed: 'অ্যাপ আগেই ইনস্টল করা আছে', install_manual: 'Chrome-এর ⋮ মেনু → "Add to Home screen" বা "Install app" চাপুন', installed: 'ইনস্টল হয়েছে 🎉',
     bad_number: 'সঠিক নম্বর দিন', bad_mail: 'সঠিক ইমেইল দিন', empty_q: 'আগে কিছু লিখুন',
-    battery: 'ব্যাটারি', online: 'অনলাইন', offline: 'অফলাইন', conn: 'সংযোগ', default_voice: 'স্বয়ংক্রিয়'
+    battery: 'ব্যাটারি', online: 'অনলাইন', offline: 'অফলাইন', conn: 'সংযোগ', default_voice: 'স্বয়ংক্রিয়',
+    img_default: 'এই ছবিটা সম্পর্কে বলো', img_err: 'ছবি খোলা যায়নি', img_big: 'ছবি অনেক বড় (সর্বোচ্চ ২০ MB)', img_notimg: 'শুধু ছবি বাছুন', img_sent: 'ছবি'
   },
   en: {
     nav_chat: 'Chat', nav_planner: 'Planner', nav_reminders: 'Reminders', nav_memory: 'Memory', nav_phone: 'Phone', nav_settings: 'Settings',
@@ -70,7 +71,8 @@ const I18N = {
     cleared: 'Deleted', del: 'Delete', key_ok: 'API key works ✅', storage_full: 'Phone storage is full',
     already_installed: 'App is already installed', install_manual: 'Tap Chrome ⋮ menu → "Add to Home screen" or "Install app"', installed: 'Installed 🎉',
     bad_number: 'Enter a valid number', bad_mail: 'Enter a valid email', empty_q: 'Type something first',
-    battery: 'Battery', online: 'Online', offline: 'Offline', conn: 'Connection', default_voice: 'Automatic'
+    battery: 'Battery', online: 'Online', offline: 'Offline', conn: 'Connection', default_voice: 'Automatic',
+    img_default: 'Tell me about this photo', img_err: 'Could not open the photo', img_big: 'Photo is too large (max 20 MB)', img_notimg: 'Please pick an image', img_sent: 'Photo'
   }
 };
 
@@ -231,7 +233,7 @@ function renderChat() {
   }
   chat.forEach((m, i) => {
     const d = el('div', 'msg ' + (m.role === 'user' ? 'user' : 'ai'));
-    d.innerHTML = fmt(m.text);
+    d.innerHTML = fmt((m.hasImage ? '📷 ' : '') + m.text);
     if (m.role !== 'user') {
       const a = el('div', 'msg-actions');
       const sp = el('button', null, '🔊'); sp.type = 'button'; sp.dataset.act = 'speak'; sp.dataset.i = i;
@@ -261,16 +263,17 @@ function buildSystem() {
   const now = new Date().toLocaleString(locale(), { dateStyle: 'full', timeStyle: 'short' });
   let s = 'You are MATHA MOTA AI, a friendly and smart personal assistant inside a mobile app. ' +
     'Reply in the same language the user writes in (Bengali or English). If the user writes Bengali, answer in natural, simple Bengali. ' +
-    'Keep answers concise and easy to read on a phone. Current date and time: ' + now + '.';
+    'Keep answers concise and easy to read on a phone. If the user sends a photo, look at it carefully and answer about what you see. Current date and time: ' + now + '.';
   if (settings.useMemory && memories.length) {
     s += '\nThings the user saved for you to remember (use only when relevant):\n' +
       memories.slice(0, 40).map((m) => '- [' + m.type + '] ' + m.text).join('\n');
   }
   return s;
 }
-function buildContents() {
+function buildContents(img) {
   let list = chat.slice(-14).map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
   while (list.length && list[0].role !== 'user') list.shift();
+  if (img && list.length) list[list.length - 1].parts.push({ inlineData: { mimeType: img.mime, data: img.data } });
   return list;
 }
 
@@ -310,9 +313,57 @@ async function askGemini(contents, system) {
   return text;
 }
 
+/* ---------- Photo (v1.1) ---------- */
+let pendingImage = null; // { mime, data (base64), url (data URL for preview) }
+
+function renderPreview() {
+  const box = $('#imgPreview');
+  if (!pendingImage) {
+    box.classList.add('hidden');
+    $('#imgThumb').removeAttribute('src');
+    return;
+  }
+  $('#imgThumb').src = pendingImage.url;
+  box.classList.remove('hidden');
+}
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const objUrl = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => {
+      const max = 1280;
+      const sc = Math.min(1, max / Math.max(im.width, im.height));
+      const w = Math.max(1, Math.round(im.width * sc));
+      const h = Math.max(1, Math.round(im.height * sc));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(im, 0, 0, w, h);
+      URL.revokeObjectURL(objUrl);
+      const dataUrl = cv.toDataURL('image/jpeg', 0.82);
+      resolve({ mime: 'image/jpeg', data: dataUrl.split(',')[1], url: dataUrl });
+    };
+    im.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('image')); };
+    im.src = objUrl;
+  });
+}
+async function onPickImage(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  if (!/^image\//.test(file.type)) { toast(t('img_notimg')); return; }
+  if (file.size > 20 * 1024 * 1024) { toast(t('img_big')); return; }
+  try {
+    pendingImage = await loadImage(file);
+    renderPreview();
+  } catch (e) {
+    toast(t('img_err'));
+  }
+}
+
 async function send(text) {
   text = (text || '').trim();
-  if (!text) { toast(t('empty_q')); return; }
+  const img = pendingImage;
+  if (!text && !img) { toast(t('empty_q')); return; }
   if (busy) return;
   if (!settings.apiKey.trim()) {
     $('#chatInput').value = text;
@@ -323,15 +374,17 @@ async function send(text) {
   busy = true;
   $('#sendBtn').disabled = true;
   stopSpeak();
-  chat.push({ role: 'user', text, ts: Date.now() });
+  chat.push({ role: 'user', text: text || t('img_default'), hasImage: !!img, ts: Date.now() });
   saveChat();
   renderChat();
   $('#chatInput').value = '';
   autoGrow();
+  pendingImage = null;
+  renderPreview();
   setState('thinking');
   showTyping();
   try {
-    const reply = await askGemini(buildContents(), buildSystem());
+    const reply = await askGemini(buildContents(img), buildSystem());
     chat.push({ role: 'model', text: reply, ts: Date.now() });
     saveChat();
     hideTyping();
@@ -345,6 +398,8 @@ async function send(text) {
     renderChat();
     $('#chatInput').value = text;
     autoGrow();
+    pendingImage = img;
+    renderPreview();
     errorBubble(e.message || t('err_generic'));
     setState('idle');
   } finally {
@@ -642,6 +697,9 @@ function init() {
   // Chat
   $('#sendBtn').onclick = () => send($('#chatInput').value);
   $('#micBtn').onclick = toggleMic;
+  $('#imgBtn').onclick = () => $('#imgInput').click();
+  $('#imgInput').addEventListener('change', onPickImage);
+  $('#imgRemove').onclick = () => { pendingImage = null; renderPreview(); };
   $('#stopBtn').onclick = stopSpeak;
   $('#chatInput').addEventListener('input', autoGrow);
   $('#messages').addEventListener('click', (ev) => {

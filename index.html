@@ -34,8 +34,14 @@
     </div>
     <div id="messages" class="messages"></div>
     <div id="chips" class="chips"></div>
+    <div id="imgPreview" class="img-preview hidden">
+      <img id="imgThumb" alt="">
+      <button id="imgRemove" type="button" aria-label="Remove">✕</button>
+    </div>
+    <input id="imgInput" type="file" accept="image/*" class="hidden">
     <div class="composer">
       <button id="micBtn" class="icon-btn" type="button" aria-label="Microphone">🎤</button>
+      <button id="imgBtn" class="icon-btn" type="button" aria-label="Photo">📷</button>
       <textarea id="chatInput" rows="1" data-i18n-ph="chat_ph" placeholder="আপনার প্রশ্ন লিখুন…"></textarea>
       <button id="stopBtn" class="icon-btn hidden" type="button" aria-label="Stop">⏹</button>
       <button id="sendBtn" class="icon-btn primary" type="button" aria-label="Send">➤</button>
@@ -193,7 +199,7 @@
       <button id="clearAll" class="btn danger small" type="button" data-i18n="st_clearall">সব লোকাল ডেটা মুছুন</button>
     </div>
 
-    <p class="hint center">MATHA MOTA AI · v1.0</p>
+    <p class="hint center">MATHA MOTA AI · v1.1</p>
   </section>
 
 </main>
