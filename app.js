@@ -39,10 +39,19 @@ const I18N = {
     img_err_load: 'ছবি লোড হয়নি', img_paid: 'Gemini-র ছবি বানানো বিনামূল্যে নেই (বিলিং লাগে)। সেটিংসে "বিনামূল্যে" সেবা বেছে নিন।',
     img_timeout: 'ছবি বানাতে বেশি সময় লাগছে। আবার চেষ্টা করুন।', img_fail: 'ছবি বানানো যায়নি',
     img_saved: 'ডাউনলোড হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন',
-    img_save_manual: 'নিজে নিজে সেভ হয়নি। খোলা ছবিতে আঙুল চেপে ধরে "ছবি ডাউনলোড করুন" চাপুন।'
+    img_save_manual: 'নিজে নিজে সেভ হয়নি। খোলা ছবিতে আঙুল চেপে ধরে "ছবি ডাউনলোড করুন" চাপুন।',
+    hf_off_label: '👂 হ্যান্ডস-ফ্রি চালু করুন', hf_on_label: '👂 শুনছি… "মাথা মোটা" বলুন (বন্ধ করতে চাপুন)',
+    hf_on: 'হ্যান্ডস-ফ্রি চালু। স্ক্রিন জ্বলে থাকবে।', hf_stopped: 'হ্যান্ডস-ফ্রি বন্ধ', hf_yes: 'জি, বলুন',
+    hf_nowake: 'স্ক্রিন জ্বলে রাখা যায়নি। ফোনের স্ক্রিন টাইমআউট বাড়িয়ে নিন।',
+    vd_none: 'আগে অন্তত একটা ছবি যোগ করুন', vd_unsupported: 'এই ব্রাউজারে ভিডিও বানানো সম্ভব নয়। Chrome আপডেট করুন।',
+    vd_noaudio: 'অডিও যোগ করা যায়নি, ভিডিও নীরব হবে', vd_cors: 'এই ছবিটা ভিডিওতে ব্যবহার করা যায়নি। ছবিটা সেভ করে গ্যালারি থেকে যোগ করুন।',
+    vd_max: 'সর্বোচ্চ ১২টা ছবি', vd_rendering: 'ভিডিও বানানো হচ্ছে… অ্যাপ থেকে বের হবেন না', vd_done: 'ভিডিও তৈরি হয়েছে 🎉',
+    vd_cancelled: 'বাতিল করা হয়েছে', vd_stop: '⏹ বাতিল করুন', vd_make: '🎬 ভিডিও বানাও', vd_empty: 'কোনো ছবি যোগ করা হয়নি',
+    vd_sec: 'সেকেন্ড', vd_audio_remove: 'সরাও', vd_saved: 'ভিডিও ডাউনলোড হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন',
+    vd_fail: 'ভিডিও বানানো যায়নি', vd_cap_ph: 'এই ছবির নিচে লেখা (ঐচ্ছিক)', vd_gen_wait: 'ছবি বানাচ্ছি…'
   },
   en: {
-    nav_chat: 'Chat', nav_planner: 'Planner', nav_reminders: 'Reminders', nav_memory: 'Memory', nav_phone: 'Phone', nav_settings: 'Settings',
+    nav_chat: 'Chat', nav_planner: 'Planner', nav_reminders: 'Remind', nav_memory: 'Memory', nav_phone: 'Phone', nav_settings: 'Settings',
     chat_ph: 'Type your question…',
     pl_title: 'Daily Planner', pl_text_ph: 'Write a new task', pl_add: 'Add',
     rm_title: 'Smart Reminders', rm_text_ph: 'What should I remind you?', rm_add: 'Set reminder', notif_btn: 'Allow',
@@ -89,6 +98,22 @@ const I18N = {
     img_timeout: 'Picture is taking too long. Try again.', img_fail: 'Could not create the picture',
     img_saved: 'Downloaded — check your phone\'s Downloads folder',
     img_save_manual: 'Could not save automatically. Press and hold the opened picture and tap "Download image".',
+    hf_off_label: '👂 Turn on hands-free', hf_on_label: '👂 Listening… say "matha mota" (tap to stop)',
+    hf_on: 'Hands-free is on. The screen will stay awake.', hf_stopped: 'Hands-free is off', hf_yes: 'Yes, go ahead',
+    hf_nowake: 'Could not keep the screen awake. Increase your phone screen timeout.',
+    vd_none: 'Add at least one picture first', vd_unsupported: 'Video creation is not supported in this browser. Update Chrome.',
+    vd_noaudio: 'Could not add the audio, the video will be silent', vd_cors: 'This picture cannot be used in the video. Save it and add it from your gallery.',
+    vd_max: 'Maximum 12 pictures', vd_rendering: 'Creating the video… do not leave the app', vd_done: 'Video is ready 🎉',
+    vd_cancelled: 'Cancelled', vd_stop: '⏹ Cancel', vd_make: '🎬 Make video', vd_empty: 'No pictures added',
+    vd_sec: 'sec', vd_audio_remove: 'Remove', vd_saved: 'Video downloaded — check your phone\'s Downloads folder',
+    vd_fail: 'Could not create the video', vd_cap_ph: 'Caption for this picture (optional)', vd_gen_wait: 'Creating picture…',
+    nav_video: 'Video', vd_title: 'Slideshow Video', vd_add_photo: '🖼️ Pictures from gallery', vd_add_audio: '🎵 Add music / voice',
+    vd_ai_label: 'Create a picture with AI and add it', vd_ai_ph: 'e.g. sunset on a village river', vd_gen: '🎨 Create picture and add',
+    vd_size_label: 'Video size', vd_size_p: 'Tall 9:16 (Reels / Shorts)', vd_size_l: 'Wide 16:9 (YouTube)', vd_size_s: 'Square 1:1',
+    vd_dur_label: 'Time per picture', vd_d3: '3 seconds', vd_d4: '4 seconds', vd_d5: '5 seconds', vd_d6: '6 seconds',
+    vd_zoom: 'Slow zoom effect', vd_sync: 'Match slide timing to the music length', vd_save: '⬇ Save video',
+    vd_hint: 'Note: the video is made on your phone in real time, so a 20-second video takes 20 seconds. Do not leave the app while it is being made; the screen stays on. Pictures and music are cleared when you close the app, so save the video as soon as it is made. This is a slideshow of pictures and text, not an AI-drawn movie.',
+    st_wake: 'Wake word (hands-free)', st_wakehint: 'Hands-free uses a lot of battery and sends audio to Google servers for recognition. Android Chrome may make a beep each time it starts listening.',
     st_imggen: 'Image creation', st_imgprov: 'Image service', st_prov_free: 'Free (Pollinations)', st_prov_gemini: 'Gemini (billing required)', st_imgmodel: 'Gemini image model',
     st_imghint: 'The free service can be slow, add a watermark or stop working suddenly. Your picture description is sent to Pollinations servers. Gemini image models are not in the free tier; you need billing enabled at Google.'
   }
@@ -108,7 +133,7 @@ const LS = {
 const DEFAULTS = {
   lang: 'bn', theme: 'dark', apiKey: '', model: 'gemini-2.5-flash',
   autoSpeak: false, rate: 1, recLang: 'bn-BD', voiceURI: '', useMemory: true,
-  imgProvider: 'pollinations', imgModel: 'gemini-3.1-flash-lite-image'
+  imgProvider: 'pollinations', imgModel: 'gemini-3.1-flash-lite-image', wakeWord: 'মাথা মোটা'
 };
 let settings = Object.assign({}, DEFAULTS, LS.get('mm_settings', {}));
 let chat = LS.get('mm_chat', []);
@@ -198,6 +223,8 @@ function applyI18n() {
   $$('[data-i18n-ph]').forEach((e) => { e.setAttribute('placeholder', t(e.dataset.i18nPh)); });
   renderChips();
   setState(state);
+  updateHfUi();
+  updateVdUi();
 }
 function applyTheme() {
   document.documentElement.dataset.theme = settings.theme;
@@ -214,6 +241,7 @@ function showTab(name) {
   if (name === 'reminders') { renderReminders(); updateNotif(); }
   if (name === 'memory') renderMemory();
   if (name === 'phone') renderInfo();
+  if (name === 'video') renderVideoList();
 }
 
 /* ---------- Orb state ---------- */
@@ -626,11 +654,12 @@ async function onPickImage(ev) {
 async function send(text) {
   text = (text || '').trim();
   const img = pendingImage;
-  if (!text && !img) { toast(t('empty_q')); return; }
-  if (busy) return;
+  if (!text && !img) { toast(t('empty_q')); if (hf.on) hfResume(); return; }
+  if (busy) { if (hf.on) hfResume(); return; }
   if (!settings.apiKey.trim()) {
     $('#chatInput').value = text;
     toast(t('no_key'), 3500);
+    if (hf.on) stopHandsFree();
     showTab('settings');
     return;
   }
@@ -664,7 +693,8 @@ async function send(text) {
     hideTyping();
     renderChat();
     setState('idle');
-    if (settings.autoSpeak) speak(out);
+    if (hf.on) speak(out, hfResume);
+    else if (settings.autoSpeak) speak(out);
     if (genReq) makeImage(msg);
   } catch (e) {
     chat.pop();
@@ -677,6 +707,7 @@ async function send(text) {
     renderPreview();
     errorBubble(e.message || t('err_generic'));
     setState('idle');
+    if (hf.on) hfResume();
   } finally {
     busy = false;
     $('#sendBtn').disabled = false;
@@ -711,6 +742,7 @@ let listening = false;
 
 function toggleMic() {
   if (!SR) { toast(t('no_sr'), 4000); return; }
+  if (hf.on) { stopHandsFree(); return; }
   if (listening && rec) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
   stopSpeak();
   let finalText = '';
@@ -751,6 +783,131 @@ function toggleMic() {
   }
 }
 
+/* ---------- Hands-free mode (v1.3) ---------- */
+const hf = { on: false, rec: null, awaiting: false, awaitTimer: null, busy: false, lock: null, fail: 0, netErr: 0 };
+const WAKE_SKIP = /[\s\u200c\u200d.,!?।'"\-]/;
+
+function normWake(x) { return String(x || '').split('').filter((ch) => !WAKE_SKIP.test(ch)).join('').toLowerCase(); }
+function wakeList() {
+  const w = [normWake(settings.wakeWord || 'মাথা মোটা'), normWake('মাথা মোটা'), 'mathamota'].filter(Boolean);
+  return Array.from(new Set(w));
+}
+function findWake(text, wakes) {
+  let nrm = '';
+  const map = [];
+  for (let i = 0; i < text.length; i++) {
+    if (WAKE_SKIP.test(text[i])) continue;
+    const low = text[i].toLowerCase();
+    for (let k = 0; k < low.length; k++) map.push(i);
+    nrm += low;
+  }
+  for (const w of wakes) {
+    const idx = nrm.indexOf(w);
+    if (idx >= 0) {
+      const endN = idx + w.length;
+      const origEnd = endN < map.length ? map[endN] : text.length;
+      return { found: true, rest: text.slice(origEnd).trim() };
+    }
+  }
+  return { found: false, rest: '' };
+}
+function cleanRest(r) {
+  return String(r || '').replace(/^[\s,।.!?]+/, '').replace(/^(এআই|এ\s?আই|ai)(?=[\s,।.!?]|$)[\s,।.!?]*/i, '').trim();
+}
+async function getWakeLock() {
+  try { if ('wakeLock' in navigator) return await navigator.wakeLock.request('screen'); } catch (e) { /* ignore */ }
+  return null;
+}
+function dropWakeLock(l) { try { if (l) l.release(); } catch (e) { /* ignore */ } }
+
+function updateHfUi() {
+  const b = $('#hfBtn');
+  if (!b) return;
+  b.classList.toggle('on', hf.on);
+  b.textContent = hf.on ? t('hf_on_label') : t('hf_off_label');
+}
+async function startHandsFree() {
+  if (hf.on) return;
+  if (!SR) { toast(t('no_sr'), 4000); return; }
+  if (!settings.apiKey.trim()) { toast(t('no_key'), 3500); showTab('settings'); return; }
+  stopSpeak();
+  if (listening && rec) { try { rec.stop(); } catch (e) { /* ignore */ } }
+  hf.on = true; hf.busy = false; hf.awaiting = false; hf.fail = 0; hf.netErr = 0;
+  updateHfUi();
+  hf.lock = await getWakeLock();
+  toast(hf.lock ? t('hf_on') : t('hf_nowake'), 4000);
+  hfListen();
+}
+function stopHandsFree() {
+  const was = hf.on;
+  hf.on = false; hf.awaiting = false; hf.busy = false;
+  clearTimeout(hf.awaitTimer);
+  try { if (hf.rec) hf.rec.abort(); } catch (e) { /* ignore */ }
+  hf.rec = null;
+  dropWakeLock(hf.lock);
+  hf.lock = null;
+  updateHfUi();
+  if (state === 'listening') setState('idle');
+  if (was) toast(t('hf_stopped'));
+}
+function hfListen() {
+  if (!hf.on || hf.busy || hf.rec) return;
+  if (document.hidden) return;
+  let got = '';
+  try {
+    const r = new SR();
+    hf.rec = r;
+    r.lang = settings.recLang;
+    r.interimResults = false;
+    r.continuous = false;
+    r.onstart = () => { if (hf.on && !hf.busy) setState('listening'); };
+    r.onresult = (ev) => {
+      hf.fail = 0; hf.netErr = 0;
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) got += ev.results[i][0].transcript + ' ';
+      }
+    };
+    r.onerror = (ev) => {
+      const e = ev.error;
+      if (e === 'not-allowed' || e === 'service-not-allowed') { toast(t('sr_denied'), 4000); stopHandsFree(); }
+      else if (e === 'network') { hf.netErr++; if (hf.netErr >= 3) { toast(t('sr_network'), 4000); stopHandsFree(); } }
+    };
+    r.onend = () => {
+      if (hf.rec === r) hf.rec = null;
+      if (!hf.on) return;
+      got = got.trim();
+      if (got) hfHandle(got);
+      else if (!hf.busy) setTimeout(hfListen, 400);
+    };
+    r.start();
+  } catch (e) {
+    hf.rec = null;
+    hf.fail++;
+    if (hf.fail > 5) { toast(t('sr_err')); stopHandsFree(); } else setTimeout(hfListen, 1000);
+  }
+}
+function hfHandle(text) {
+  const f = findWake(text, wakeList());
+  if (hf.awaiting) {
+    hf.awaiting = false;
+    clearTimeout(hf.awaitTimer);
+    const cmd = cleanRest(f.found ? f.rest : text);
+    if (cmd) { hfSend(cmd); return; }
+  } else if (f.found) {
+    const cmd = cleanRest(f.rest);
+    if (cmd.length > 1) { hfSend(cmd); return; }
+    hf.awaiting = true;
+    clearTimeout(hf.awaitTimer);
+    hf.awaitTimer = setTimeout(() => { hf.awaiting = false; }, 15000);
+    hf.busy = true;
+    speak(t('hf_yes'), hfResume);
+    return;
+  }
+  setTimeout(hfListen, 200);
+}
+function hfSend(cmd) { hf.busy = true; send(cmd); }
+function hfResume() { hf.busy = false; if (hf.on) setTimeout(hfListen, 350); }
+
 /* ---------- Voice: text to speech ---------- */
 let voices = [];
 function loadVoices() {
@@ -771,11 +928,14 @@ function loadVoices() {
 }
 const hasBn = (s) => /[\u0980-\u09FF]/.test(s);
 let warnedBn = false;
-function speak(text) {
-  if (!('speechSynthesis' in window)) { toast(t('no_tts')); return; }
+let speakToken = 0;
+function speak(text, onEnd) {
+  const done = () => { if (onEnd) onEnd(); };
+  if (!('speechSynthesis' in window)) { toast(t('no_tts')); done(); return; }
   stopSpeak();
   const clean = String(text).replace(/```[\s\S]*?```/g, ' ').replace(/https?:\/\/\S+/g, ' ').replace(/[*`#_>]/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').trim();
-  if (!clean) return;
+  if (!clean) { done(); return; }
+  const my = ++speakToken;
   const u = new SpeechSynthesisUtterance(clean);
   const bn = hasBn(clean);
   let v = null;
@@ -785,13 +945,313 @@ function speak(text) {
   if (bn && !voices.some((x) => /^bn/i.test(x.lang)) && !warnedBn) { warnedBn = true; toast(t('no_bn_voice'), 6000); }
   u.rate = Number(settings.rate) || 1;
   u.onstart = () => setState('speaking');
-  u.onend = () => { if (state === 'speaking') setState('idle'); };
-  u.onerror = () => { if (state === 'speaking') setState('idle'); };
+  const finish = () => { if (state === 'speaking') setState('idle'); if (my === speakToken) done(); };
+  u.onend = finish;
+  u.onerror = finish;
   speechSynthesis.speak(u);
 }
 function stopSpeak() {
   try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
   if (state === 'speaking') setState('idle');
+}
+
+/* ---------- Slideshow video (v1.3) ---------- */
+const MAX_SLIDES = 12;
+let videoSlides = []; // { id, src, im, caption }
+let videoAudio = null; // { name, url, duration }
+const vd = { busy: false, cancel: false, resultUrl: '', resultName: '' };
+
+function vdSize() {
+  const v = $('#vdSize').value;
+  if (v === 'l') return [1280, 720];
+  if (v === 's') return [720, 720];
+  return [720, 1280];
+}
+function slideAt(durs, tm) {
+  let acc = 0;
+  for (let i = 0; i < durs.length; i++) {
+    if (tm < acc + durs[i] || i === durs.length - 1) {
+      return { i, lt: Math.min(durs[i], Math.max(0, tm - acc)), dur: durs[i] };
+    }
+    acc += durs[i];
+  }
+  return { i: 0, lt: 0, dur: durs[0] || 1 };
+}
+function wrapLines(measure, text, maxW) {
+  const out = [];
+  String(text).split('\n').forEach((para) => {
+    const words = para.split(/\s+/).filter(Boolean);
+    let line = '';
+    words.forEach((w) => {
+      const test = line ? line + ' ' + w : w;
+      if (!line || measure(test) <= maxW) line = test;
+      else { out.push(line); line = w; }
+    });
+    if (line) out.push(line);
+  });
+  return out;
+}
+function pickMime() {
+  const c = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  for (const m of c) {
+    try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) { /* ignore */ }
+  }
+  return '';
+}
+function drawCaption(g, text, W, H, alpha) {
+  const fs = Math.round(Math.min(W, H) * 0.055);
+  g.font = '700 ' + fs + 'px "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif';
+  const lines = wrapLines((x) => g.measureText(x).width, text, W * 0.86).slice(0, 6);
+  if (!lines.length) return;
+  const lh = Math.round(fs * 1.4);
+  const boxH = lines.length * lh + fs;
+  const y0 = H - boxH - Math.round(H * 0.06);
+  g.globalAlpha = alpha * 0.55;
+  g.fillStyle = '#000';
+  g.fillRect(W * 0.04, y0, W * 0.92, boxH);
+  g.globalAlpha = alpha;
+  g.fillStyle = '#fff';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  lines.forEach((ln, k) => g.fillText(ln, W / 2, y0 + fs / 2 + lh * k + lh / 2));
+  g.globalAlpha = 1;
+}
+function drawSlide(g, s, W, H, p, alpha, zoom) {
+  const iw = s.im.naturalWidth || s.im.width;
+  const ih = s.im.naturalHeight || s.im.height;
+  const base = Math.max(W / iw, H / ih);
+  const sc = base * (1 + (zoom ? 0.08 * p : 0));
+  const dw = iw * sc;
+  const dh = ih * sc;
+  g.globalAlpha = alpha;
+  g.drawImage(s.im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  g.globalAlpha = 1;
+  if (s.caption && s.caption.trim()) drawCaption(g, s.caption.trim(), W, H, alpha);
+}
+function drawVideoFrame(g, slides, durs, tm, W, H, zoom) {
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, W, H);
+  const cur = slideAt(durs, tm);
+  const fade = Math.min(0.6, cur.dur / 3);
+  drawSlide(g, slides[cur.i], W, H, cur.lt / cur.dur, 1, zoom);
+  if (cur.i < slides.length - 1 && cur.lt > cur.dur - fade) {
+    const a = (cur.lt - (cur.dur - fade)) / fade;
+    drawSlide(g, slides[cur.i + 1], W, H, 0, Math.min(1, a), zoom);
+  }
+}
+
+function updateVdUi() {
+  const b = $('#vdMake');
+  if (b) b.textContent = vd.busy ? t('vd_stop') : t('vd_make');
+}
+function renderVideoAudio() {
+  const box = $('#vdAudioInfo');
+  box.innerHTML = '';
+  if (!videoAudio) return;
+  box.appendChild(document.createTextNode('🎵 ' + videoAudio.name + (videoAudio.duration ? ' (' + n(Math.round(videoAudio.duration)) + ' ' + t('vd_sec') + ') ' : ' ')));
+  const rm = el('button', 'icon-btn small', '✕');
+  rm.type = 'button';
+  rm.setAttribute('aria-label', t('vd_audio_remove'));
+  rm.onclick = () => { try { URL.revokeObjectURL(videoAudio.url); } catch (e) { /* ignore */ } videoAudio = null; renderVideoAudio(); };
+  box.appendChild(rm);
+}
+function renderVideoList() {
+  const ul = $('#vdList');
+  ul.innerHTML = '';
+  if (!videoSlides.length) ul.appendChild(el('li', 'empty', t('vd_empty')));
+  videoSlides.forEach((s, idx) => {
+    const li = el('li', 'item vd-item');
+    const th = document.createElement('img');
+    th.className = 'vd-thumb';
+    th.alt = '';
+    th.src = s.src;
+    const body = el('div', 'grow');
+    body.appendChild(el('div', 'sub', '#' + n(idx + 1)));
+    const ta = document.createElement('textarea');
+    ta.rows = 2;
+    ta.maxLength = 200;
+    ta.value = s.caption;
+    ta.placeholder = t('vd_cap_ph');
+    ta.oninput = () => { s.caption = ta.value; };
+    body.appendChild(ta);
+    const col = el('div', 'vd-btns');
+    const up = el('button', 'icon-btn small', '↑'); up.type = 'button';
+    up.onclick = () => { if (idx > 0) { const x = videoSlides[idx - 1]; videoSlides[idx - 1] = s; videoSlides[idx] = x; renderVideoList(); } };
+    const dn = el('button', 'icon-btn small', '↓'); dn.type = 'button';
+    dn.onclick = () => { if (idx < videoSlides.length - 1) { const x = videoSlides[idx + 1]; videoSlides[idx + 1] = s; videoSlides[idx] = x; renderVideoList(); } };
+    const del = el('button', 'icon-btn small', '🗑'); del.type = 'button';
+    del.setAttribute('aria-label', t('del'));
+    del.onclick = () => { videoSlides = videoSlides.filter((y) => y.id !== s.id); renderVideoList(); };
+    col.append(up, dn, del);
+    li.append(th, body, col);
+    ul.appendChild(li);
+  });
+  renderVideoAudio();
+  updateVdUi();
+}
+async function addSlide(src, caption) {
+  const im = new Image();
+  await new Promise((res, rej) => {
+    im.onload = res;
+    im.onerror = () => rej(new Error(t('img_err')));
+    im.src = src;
+  });
+  videoSlides.push({ id: uid(), src, im, caption: caption || '' });
+}
+async function onPickSlidePhotos(ev) {
+  const files = Array.from(ev.target.files || []);
+  ev.target.value = '';
+  for (const f of files) {
+    if (videoSlides.length >= MAX_SLIDES) { toast(t('vd_max')); break; }
+    if (!/^image\//.test(f.type)) continue;
+    try { const im = await loadImage(f); await addSlide(im.url, ''); } catch (e) { toast(t('img_err')); }
+  }
+  renderVideoList();
+}
+async function onPickAudio(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!f) return;
+  try {
+    const url = URL.createObjectURL(f);
+    const dur = await new Promise((res, rej) => {
+      const a = new Audio();
+      a.preload = 'metadata';
+      a.onloadedmetadata = () => res(a.duration);
+      a.onerror = () => rej(new Error('audio'));
+      a.src = url;
+    });
+    if (videoAudio) { try { URL.revokeObjectURL(videoAudio.url); } catch (e) { /* ignore */ } }
+    videoAudio = { name: f.name, url, duration: isFinite(dur) ? dur : 0 };
+    renderVideoAudio();
+  } catch (e) { toast(t('vd_noaudio')); }
+}
+async function urlToBlobUrl(url) {
+  try {
+    const r = await fetch(url, { mode: 'cors' });
+    if (!r.ok) throw new Error('http');
+    return URL.createObjectURL(await r.blob());
+  } catch (e) { throw new Error(t('vd_cors')); }
+}
+async function vdGenerate() {
+  if (vd.busy) return;
+  const raw = $('#vdPrompt').value.trim();
+  if (!raw) { toast(t('empty_q')); return; }
+  if (videoSlides.length >= MAX_SLIDES) { toast(t('vd_max')); return; }
+  const btn = $('#vdGen');
+  btn.disabled = true;
+  $('#vdStat').textContent = t('vd_gen_wait');
+  try {
+    let p = raw;
+    if (hasBn(raw) && settings.apiKey.trim()) {
+      try {
+        const r = await askGemini([{ role: 'user', parts: [{ text: 'Rewrite this as a detailed English prompt for an image generator. Output only the prompt.\n\n' + raw }] }], 'You write concise English image prompts.');
+        if (r.text) p = r.text;
+      } catch (e) { /* use the original text */ }
+    }
+    let src;
+    if (settings.imgProvider === 'gemini') src = await genGeminiImage(p);
+    else src = await urlToBlobUrl(await genPollinations(p));
+    await addSlide(src, '');
+    $('#vdPrompt').value = '';
+    renderVideoList();
+  } catch (e) {
+    toast(e.message || t('img_fail'), 6000);
+  }
+  $('#vdStat').textContent = '';
+  btn.disabled = false;
+}
+async function makeVideo() {
+  if (vd.busy) { vd.cancel = true; return; }
+  if (!videoSlides.length) { toast(t('vd_none')); return; }
+  if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) { toast(t('vd_unsupported'), 5000); return; }
+  vd.busy = true;
+  vd.cancel = false;
+  updateVdUi();
+  const [W, H] = vdSize();
+  const zoom = $('#vdZoom').checked;
+  let per = Number($('#vdDur').value) || 4;
+  if ($('#vdSync').checked && videoAudio && videoAudio.duration > 0) per = Math.max(1.5, videoAudio.duration / videoSlides.length);
+  const durs = videoSlides.map(() => per);
+  const total = per * videoSlides.length;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const g = canvas.getContext('2d');
+  let lock = null, audioEl = null, actx = null;
+  try {
+    lock = await getWakeLock();
+    drawVideoFrame(g, videoSlides, durs, 0, W, H, zoom);
+    const stream = canvas.captureStream(30);
+    if (videoAudio) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error('no audio context');
+        audioEl = new Audio(videoAudio.url);
+        actx = new AC();
+        await actx.resume();
+        const srcNode = actx.createMediaElementSource(audioEl);
+        const dest = actx.createMediaStreamDestination();
+        srcNode.connect(dest);
+        dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+      } catch (e) { audioEl = null; toast(t('vd_noaudio')); }
+    }
+    const mime = pickMime();
+    const mr = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 }) : new MediaRecorder(stream);
+    const chunks = [];
+    mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    const stopped = new Promise((res) => { mr.onstop = res; });
+    mr.start(1000);
+    if (audioEl) { try { await audioEl.play(); } catch (e) { toast(t('vd_noaudio')); } }
+    const t0 = performance.now();
+    await new Promise((resolve) => {
+      const frame = () => {
+        const el2 = (performance.now() - t0) / 1000;
+        if (vd.cancel || el2 >= total) { resolve(); return; }
+        drawVideoFrame(g, videoSlides, durs, el2, W, H, zoom);
+        $('#vdBar').style.width = Math.round((el2 / total) * 100) + '%';
+        $('#vdStat').textContent = t('vd_rendering') + ' — ' + n(Math.floor(el2)) + '/' + n(Math.ceil(total)) + ' ' + t('vd_sec');
+        requestAnimationFrame(frame);
+      };
+      frame();
+    });
+    if (!vd.cancel) drawVideoFrame(g, videoSlides, durs, total, W, H, zoom);
+    await new Promise((r) => setTimeout(r, 250));
+    if (audioEl) { try { audioEl.pause(); } catch (e) { /* ignore */ } }
+    mr.stop();
+    await stopped;
+    if (vd.cancel) {
+      toast(t('vd_cancelled'));
+    } else {
+      const blob = new Blob(chunks, { type: mr.mimeType || mime || 'video/webm' });
+      if (!blob.size) throw new Error(t('vd_fail'));
+      if (vd.resultUrl) { try { URL.revokeObjectURL(vd.resultUrl); } catch (e) { /* ignore */ } }
+      vd.resultUrl = URL.createObjectURL(blob);
+      vd.resultName = 'matha-mota-video-' + Date.now() + (String(blob.type).indexOf('mp4') >= 0 ? '.mp4' : '.webm');
+      $('#vdVideo').src = vd.resultUrl;
+      $('#vdResult').classList.remove('hidden');
+      toast(t('vd_done'), 4000);
+    }
+  } catch (e) {
+    toast((e && e.message) || t('vd_fail'), 6000);
+  } finally {
+    vd.busy = false;
+    vd.cancel = false;
+    dropWakeLock(lock);
+    try { if (actx) actx.close(); } catch (e) { /* ignore */ }
+    $('#vdStat').textContent = '';
+    updateVdUi();
+  }
+}
+function saveVideo() {
+  if (!vd.resultUrl) return;
+  const a = document.createElement('a');
+  a.href = vd.resultUrl;
+  a.download = vd.resultName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast(t('vd_saved'), 5000);
 }
 
 /* ---------- Planner ---------- */
@@ -944,6 +1404,7 @@ function loadSettingsUI() {
   $('#stModel').value = settings.model;
   $('#stImgProv').value = settings.imgProvider;
   $('#stImgModel').value = settings.imgModel;
+  $('#stWake').value = settings.wakeWord;
   $('#stUseMem').checked = !!settings.useMemory;
   $('#stAutoSpeak').checked = !!settings.autoSpeak;
   $('#stRate').value = settings.rate;
@@ -977,7 +1438,15 @@ function init() {
   $('#imgBtn').onclick = () => $('#imgInput').click();
   $('#imgInput').addEventListener('change', onPickImage);
   $('#imgRemove').onclick = () => { pendingImage = null; renderPreview(); };
-  $('#stopBtn').onclick = stopSpeak;
+  $('#stopBtn').onclick = () => { stopSpeak(); if (hf.on) hfResume(); };
+  $('#hfBtn').onclick = () => { if (hf.on) stopHandsFree(); else startHandsFree(); };
+  $('#vdAddPhoto').onclick = () => $('#vdPhotoInput').click();
+  $('#vdPhotoInput').addEventListener('change', onPickSlidePhotos);
+  $('#vdAddAudio').onclick = () => $('#vdAudioInput').click();
+  $('#vdAudioInput').addEventListener('change', onPickAudio);
+  $('#vdGen').onclick = vdGenerate;
+  $('#vdMake').onclick = makeVideo;
+  $('#vdSave').onclick = saveVideo;
   $('#chatInput').addEventListener('input', autoGrow);
   $('#messages').addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-act]');
@@ -1080,6 +1549,7 @@ function init() {
   $('#keyToggle').onclick = () => { const i = $('#apiKey'); i.type = i.type === 'password' ? 'text' : 'password'; };
   $('#stModel').oninput = (e) => { settings.model = e.target.value.trim() || DEFAULTS.model; saveSettings(); };
   $('#stImgProv').onchange = (e) => { settings.imgProvider = e.target.value; saveSettings(); };
+  $('#stWake').oninput = (e) => { settings.wakeWord = e.target.value.trim() || DEFAULTS.wakeWord; saveSettings(); };
   $('#stImgModel').oninput = (e) => { settings.imgModel = e.target.value.trim() || DEFAULTS.imgModel; saveSettings(); };
   $('#stUseMem').onchange = (e) => { settings.useMemory = e.target.checked; saveSettings(); };
   $('#stAutoSpeak').onchange = (e) => { settings.autoSpeak = e.target.checked; saveSettings(); };
@@ -1117,9 +1587,21 @@ function init() {
   window.addEventListener('appinstalled', () => toast(t('installed')));
   window.addEventListener('online', () => { updateNet(); renderInfo(); });
   window.addEventListener('offline', () => { updateNet(); renderInfo(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkReminders(); });
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden) return;
+    checkReminders();
+    if (hf.on) { dropWakeLock(hf.lock); hf.lock = await getWakeLock(); if (!hf.busy) hfListen(); }
+  });
   setInterval(checkReminders, 10000);
   checkReminders();
+
+  // Home-screen shortcuts: ?action=mic or ?action=handsfree
+  const act = new URLSearchParams(location.search).get('action');
+  if (act === 'mic' || act === 'handsfree') {
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+    showTab('chat');
+    setTimeout(() => { if (act === 'mic') toggleMic(); else startHandsFree(); }, 600);
+  }
 
   // Service worker (needs https; works on GitHub Pages)
   if ('serviceWorker' in navigator) {

@@ -31,6 +31,7 @@
     <div class="hero">
       <div id="orb" class="orb" data-state="idle"></div>
       <div id="statusText" class="status"></div>
+      <button id="hfBtn" class="hf-btn" type="button"></button>
     </div>
     <div id="messages" class="messages"></div>
     <div id="chips" class="chips"></div>
@@ -141,6 +142,49 @@
     <p class="hint" data-i18n="ph_note">নিরাপত্তা: এই অ্যাপ আপনার কন্টাক্ট, মেসেজ, লোকেশন বা ফাইল পড়ে না। প্রতিটি শর্টকাট শুধু আপনি বাটন চাপলেই খোলে। কিছু শর্টকাট সব ফোনে কাজ নাও করতে পারে।</p>
   </section>
 
+  <!-- VIDEO -->
+  <section id="tab-video" class="tab">
+    <h2 data-i18n="vd_title">স্লাইডশো ভিডিও</h2>
+    <div class="card">
+      <div class="grid2">
+        <button id="vdAddPhoto" class="btn small" type="button" data-i18n="vd_add_photo">🖼️ গ্যালারি থেকে ছবি</button>
+        <button id="vdAddAudio" class="btn small" type="button" data-i18n="vd_add_audio">🎵 গান / ভয়েস যোগ</button>
+      </div>
+      <input id="vdPhotoInput" type="file" accept="image/*" multiple class="hidden">
+      <input id="vdAudioInput" type="file" accept="audio/*" class="hidden">
+      <div id="vdAudioInfo" class="sub"></div>
+      <label data-i18n="vd_ai_label">AI দিয়ে ছবি বানিয়ে যোগ করুন</label>
+      <textarea id="vdPrompt" rows="2" maxlength="300" data-i18n-ph="vd_ai_ph" placeholder="যেমন: গ্রামের নদীতে সূর্যাস্ত"></textarea>
+      <button id="vdGen" class="btn small" type="button" data-i18n="vd_gen">🎨 ছবি বানিয়ে যোগ করো</button>
+    </div>
+    <ul id="vdList" class="list"></ul>
+    <div class="card">
+      <label data-i18n="vd_size_label">ভিডিওর আকার</label>
+      <select id="vdSize">
+        <option value="p" data-i18n="vd_size_p">লম্বা ৯:১৬ (Reels / Shorts)</option>
+        <option value="l" data-i18n="vd_size_l">চওড়া ১৬:৯ (YouTube)</option>
+        <option value="s" data-i18n="vd_size_s">চৌকো ১:১</option>
+      </select>
+      <label data-i18n="vd_dur_label">প্রতি ছবির সময়</label>
+      <select id="vdDur">
+        <option value="3" data-i18n="vd_d3">৩ সেকেন্ড</option>
+        <option value="4" selected data-i18n="vd_d4">৪ সেকেন্ড</option>
+        <option value="5" data-i18n="vd_d5">৫ সেকেন্ড</option>
+        <option value="6" data-i18n="vd_d6">৬ সেকেন্ড</option>
+      </select>
+      <label class="check"><input id="vdZoom" type="checkbox" checked> <span data-i18n="vd_zoom">ধীরে জুম ইফেক্ট</span></label>
+      <label class="check"><input id="vdSync" type="checkbox" checked> <span data-i18n="vd_sync">গান যোগ করলে তার দৈর্ঘ্য অনুযায়ী সময় ঠিক করো</span></label>
+      <button id="vdMake" class="btn" type="button"></button>
+      <div class="progress"><div id="vdBar"></div></div>
+      <div id="vdStat" class="sub"></div>
+    </div>
+    <div id="vdResult" class="card hidden">
+      <video id="vdVideo" controls playsinline></video>
+      <button id="vdSave" class="btn small" type="button" data-i18n="vd_save">⬇ ভিডিও সেভ করুন</button>
+    </div>
+    <p class="hint" data-i18n="vd_hint">নোট: ভিডিও ফোনেই বানানো হয়, তাই যত সেকেন্ডের ভিডিও তত সেকেন্ড সময় লাগবে। বানানোর সময় অ্যাপ থেকে বের হবেন না, স্ক্রিন জ্বলে থাকবে। ছবি আর গান অ্যাপ বন্ধ করলে মুছে যায়, তাই ভিডিও বানিয়েই সেভ করে ফেলুন। এটা AI-র আঁকা সিনেমা নয়, ছবি আর লেখা জুড়ে বানানো স্লাইডশো।</p>
+  </section>
+
   <!-- SETTINGS -->
   <section id="tab-settings" class="tab">
     <h2 data-i18n="st_title">সেটিংস</h2>
@@ -198,6 +242,9 @@
       </select>
       <label data-i18n="st_voicesel">কণ্ঠ</label>
       <select id="stVoice"></select>
+      <label data-i18n="st_wake">ডাকার শব্দ (হ্যান্ডস-ফ্রি)</label>
+      <input id="stWake" type="text" maxlength="40" spellcheck="false">
+      <p class="hint" data-i18n="st_wakehint">হ্যান্ডস-ফ্রি চালু থাকলে ফোন অনেক ব্যাটারি খরচ করে, আর কথা শনাক্ত করতে Google-এর সার্ভারে অডিও পাঠানো হয়। অ্যান্ড্রয়েড Chrome প্রতিবার শোনা শুরুর সময় টুং শব্দ করতে পারে।</p>
     </div>
 
     <div class="card">
@@ -211,7 +258,7 @@
       <button id="clearAll" class="btn danger small" type="button" data-i18n="st_clearall">সব লোকাল ডেটা মুছুন</button>
     </div>
 
-    <p class="hint center">MATHA MOTA AI · v1.2</p>
+    <p class="hint center">MATHA MOTA AI · v1.3</p>
   </section>
 
 </main>
@@ -219,9 +266,10 @@
 <nav class="nav" id="nav">
   <button type="button" data-tab="chat" class="active"><i>💬</i><span data-i18n="nav_chat">চ্যাট</span></button>
   <button type="button" data-tab="planner"><i>✅</i><span data-i18n="nav_planner">প্ল্যানার</span></button>
-  <button type="button" data-tab="reminders"><i>⏰</i><span data-i18n="nav_reminders">রিমাইন্ডার</span></button>
+  <button type="button" data-tab="reminders"><i>⏰</i><span data-i18n="nav_reminders">রিমাইন্ড</span></button>
   <button type="button" data-tab="memory"><i>🧠</i><span data-i18n="nav_memory">স্মৃতি</span></button>
   <button type="button" data-tab="phone"><i>📱</i><span data-i18n="nav_phone">ফোন</span></button>
+  <button type="button" data-tab="video"><i>🎬</i><span data-i18n="nav_video">ভিডিও</span></button>
   <button type="button" data-tab="settings"><i>⚙️</i><span data-i18n="nav_settings">সেটিংস</span></button>
 </nav>
 

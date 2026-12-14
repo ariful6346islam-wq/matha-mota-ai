@@ -211,3 +211,18 @@ label.check { display: flex; align-items: center; gap: 10px; color: var(--text);
 .gen-img { max-width: 100%; border-radius: 12px; display: block; border: 1px solid var(--line); }
 .gen-load { color: var(--muted); font-size: .88rem; animation: blink 1.2s infinite; }
 .gen .sub { margin-bottom: 4px; }
+
+/* v1.3: 7-tab nav, hands-free button, video maker */
+.nav { grid-template-columns: repeat(7, 1fr); }
+.nav button { font-size: .58rem; min-width: 0; overflow: hidden; white-space: nowrap; }
+.nav button i { font-size: 1.1rem; }
+.hf-btn {
+  margin-top: 8px; background: var(--card); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; font-size: .78rem; font-family: inherit; max-width: 92%;
+}
+.hf-btn.on { border-color: var(--ok); box-shadow: 0 0 12px rgba(53, 212, 154, .55); color: var(--ok); }
+.vd-item { align-items: flex-start; }
+.vd-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: 0 0 64px; }
+.vd-item textarea { margin: 4px 0 0; font-size: 14px; padding: 8px 10px; }
+.vd-btns { display: flex; flex-direction: column; gap: 4px; }
+#vdVideo { width: 100%; border-radius: 12px; background: #000; margin-bottom: 8px; }
