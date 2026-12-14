@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b1f">
+<meta name="description" content="MATHA MOTA AI - Your Personal Smart Assistant">
+<title>MATHA MOTA AI</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="banner" class="banner hidden" role="alert"></div>
+
+<header class="top">
+  <div>
+    <h1>MATHA MOTA AI</h1>
+    <p class="tag">Your Personal Smart Assistant</p>
+  </div>
+  <span id="netDot" class="dot" aria-hidden="true"></span>
+</header>
+
+<main>
+
+  <!-- CHAT -->
+  <section id="tab-chat" class="tab active">
+    <div class="hero">
+      <div id="orb" class="orb" data-state="idle"></div>
+      <div id="statusText" class="status"></div>
+    </div>
+    <div id="messages" class="messages"></div>
+    <div id="chips" class="chips"></div>
+    <div class="composer">
+      <button id="micBtn" class="icon-btn" type="button" aria-label="Microphone">🎤</button>
+      <textarea id="chatInput" rows="1" data-i18n-ph="chat_ph" placeholder="আপনার প্রশ্ন লিখুন…"></textarea>
+      <button id="stopBtn" class="icon-btn hidden" type="button" aria-label="Stop">⏹</button>
+      <button id="sendBtn" class="icon-btn primary" type="button" aria-label="Send">➤</button>
+    </div>
+  </section>
+
+  <!-- PLANNER -->
+  <section id="tab-planner" class="tab">
+    <h2 data-i18n="pl_title">দৈনিক প্ল্যানার</h2>
+    <div class="card">
+      <input type="date" id="plDate">
+      <div class="progress"><div id="plBar"></div></div>
+      <div id="plStat" class="sub"></div>
+    </div>
+    <form id="plForm" class="card">
+      <input id="plText" type="text" maxlength="200" required data-i18n-ph="pl_text_ph" placeholder="নতুন কাজ লিখুন">
+      <div class="row">
+        <input id="plTime" type="time">
+        <button class="btn" type="submit" data-i18n="pl_add">যোগ করুন</button>
+      </div>
+    </form>
+    <ul id="plList" class="list"></ul>
+  </section>
+
+  <!-- REMINDERS -->
+  <section id="tab-reminders" class="tab">
+    <h2 data-i18n="rm_title">স্মার্ট রিমাইন্ডার</h2>
+    <div class="card row between">
+      <span id="notifStatus" class="sub"></span>
+      <button id="notifBtn" class="btn small" type="button" data-i18n="notif_btn">অনুমতি দিন</button>
+    </div>
+    <form id="rmForm" class="card">
+      <input id="rmText" type="text" maxlength="200" required data-i18n-ph="rm_text_ph" placeholder="কী মনে করাব?">
+      <input id="rmAt" type="datetime-local" required>
+      <button class="btn" type="submit" data-i18n="rm_add">রিমাইন্ডার সেট করুন</button>
+    </form>
+    <p class="hint" data-i18n="rm_hint">নোট: অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত অবস্থায় রিমাইন্ডার সবচেয়ে ভালো কাজ করে। অ্যাপ পুরোপুরি বন্ধ থাকলে অ্যান্ড্রয়েডে নোটিফিকেশন দেরিতে আসতে পারে বা নাও আসতে পারে।</p>
+    <ul id="rmList" class="list"></ul>
+  </section>
+
+  <!-- MEMORY -->
+  <section id="tab-memory" class="tab">
+    <h2 data-i18n="mem_title">ব্যক্তিগত স্মৃতি</h2>
+    <form id="memForm" class="card">
+      <select id="memType">
+        <option value="pref" data-i18n="mem_pref">পছন্দ</option>
+        <option value="note" data-i18n="mem_note">নোট</option>
+      </select>
+      <textarea id="memText" rows="2" maxlength="500" required data-i18n-ph="mem_ph" placeholder="যা মনে রাখতে চান…"></textarea>
+      <button class="btn" type="submit" data-i18n="mem_add">সংরক্ষণ</button>
+    </form>
+    <p class="hint" data-i18n="mem_hint">এগুলো শুধু আপনার ফোনে থাকে। সেটিংসে "চ্যাটে স্মৃতি ব্যবহার" চালু থাকলে এগুলো উত্তর দেওয়ার জন্য Gemini-কে পাঠানো হয়।</p>
+    <ul id="memList" class="list"></ul>
+    <button id="memClear" class="btn danger small" type="button" data-i18n="mem_clear">সব স্মৃতি মুছুন</button>
+  </section>
+
+  <!-- PHONE -->
+  <section id="tab-phone" class="tab">
+    <h2 data-i18n="ph_title">ফোন সহকারী</h2>
+    <div class="card">
+      <h3 data-i18n="ph_call_title">কল / মেসেজ</h3>
+      <input id="phNum" type="tel" inputmode="tel" data-i18n-ph="ph_num_ph" placeholder="+8801XXXXXXXXX">
+      <div class="grid3">
+        <button id="phCall" class="btn small" type="button" data-i18n="ph_call">📞 কল</button>
+        <button id="phSms" class="btn small" type="button" data-i18n="ph_sms">💬 এসএমএস</button>
+        <button id="phWa" class="btn small" type="button" data-i18n="ph_wa">🟢 হোয়াটসঅ্যাপ</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="ph_search_title">খুঁজুন</h3>
+      <input id="phQ" type="text" data-i18n-ph="ph_q_ph" placeholder="কী খুঁজবেন?">
+      <div class="grid3">
+        <button id="phGoogle" class="btn small" type="button">Google</button>
+        <button id="phYt" class="btn small" type="button">YouTube</button>
+        <button id="phMaps" class="btn small" type="button">Maps</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="ph_mail_title">ইমেইল</h3>
+      <input id="phMail" type="email" inputmode="email" data-i18n-ph="ph_mail_ph" placeholder="email@example.com">
+      <button id="phMailBtn" class="btn small" type="button" data-i18n="ph_mail">✉️ ইমেইল লিখুন</button>
+    </div>
+    <div class="card">
+      <h3 data-i18n="ph_quick">দ্রুত শর্টকাট</h3>
+      <div class="grid2">
+        <button id="phSettings" class="btn small" type="button" data-i18n="ph_settings">⚙️ ফোন সেটিংস</button>
+        <button id="phAlarm" class="btn small" type="button" data-i18n="ph_alarm">⏰ অ্যালার্ম অ্যাপ</button>
+        <button id="phStore" class="btn small" type="button" data-i18n="ph_store">🛒 Play Store</button>
+        <button id="phShare" class="btn small" type="button" data-i18n="ph_share">📤 শেষ উত্তর শেয়ার</button>
+        <button id="phCopy" class="btn small" type="button" data-i18n="ph_copy">📋 শেষ উত্তর কপি</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="ph_info">ডিভাইস তথ্য</h3>
+      <div id="phInfo" class="sub"></div>
+    </div>
+    <p class="hint" data-i18n="ph_note">নিরাপত্তা: এই অ্যাপ আপনার কন্টাক্ট, মেসেজ, লোকেশন বা ফাইল পড়ে না। প্রতিটি শর্টকাট শুধু আপনি বাটন চাপলেই খোলে। কিছু শর্টকাট সব ফোনে কাজ নাও করতে পারে।</p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab">
+    <h2 data-i18n="st_title">সেটিংস</h2>
+
+    <div class="card">
+      <label data-i18n="st_lang">ভাষা</label>
+      <select id="stLang">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+      </select>
+      <label data-i18n="st_theme">থিম</label>
+      <select id="stTheme">
+        <option value="dark" data-i18n="st_dark">ডার্ক (ডিফল্ট)</option>
+        <option value="light" data-i18n="st_light">লাইট</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="st_api">AI সংযোগ (Gemini)</h3>
+      <label data-i18n="st_key">Gemini API Key</label>
+      <div class="row">
+        <input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza...">
+        <button id="keyToggle" class="icon-btn small" type="button" aria-label="Show/Hide">👁</button>
+      </div>
+      <label data-i18n="st_model">মডেল</label>
+      <input id="stModel" type="text" autocapitalize="off" spellcheck="false">
+      <button id="testKey" class="btn small" type="button" data-i18n="st_test">কী পরীক্ষা করুন</button>
+      <label class="check"><input id="stUseMem" type="checkbox"> <span data-i18n="st_usemem">চ্যাটে আমার স্মৃতি ব্যবহার করো</span></label>
+      <p class="hint" data-i18n="st_privacy">আপনার API Key শুধু এই ফোনে থাকে এবং শুধু Google-এর Gemini সার্ভারে পাঠানো হয়। বিনামূল্যে কী পেতে ব্রাউজারে aistudio.google.com/apikey খুলুন।</p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="st_voice">ভয়েস</h3>
+      <label class="check"><input id="stAutoSpeak" type="checkbox"> <span data-i18n="st_autospeak">উত্তর নিজে নিজে পড়ে শোনাও</span></label>
+      <label><span data-i18n="st_rate">কথার গতি</span>: <b id="stRateVal">1.0</b></label>
+      <input id="stRate" type="range" min="0.5" max="1.5" step="0.1">
+      <label data-i18n="st_reclang">কথা শোনার ভাষা</label>
+      <select id="stRecLang">
+        <option value="bn-BD">বাংলা (বাংলাদেশ)</option>
+        <option value="bn-IN">বাংলা (ভারত)</option>
+        <option value="en-US">English (US)</option>
+        <option value="en-GB">English (UK)</option>
+      </select>
+      <label data-i18n="st_voicesel">কণ্ঠ</label>
+      <select id="stVoice"></select>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="st_app">অ্যাপ</h3>
+      <button id="installBtn" class="btn small" type="button" data-i18n="st_install">📲 অ্যাপ ইনস্টল করুন</button>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="st_data">ডেটা</h3>
+      <button id="clearChat" class="btn danger small" type="button" data-i18n="st_clearchat">চ্যাট মুছুন</button>
+      <button id="clearAll" class="btn danger small" type="button" data-i18n="st_clearall">সব লোকাল ডেটা মুছুন</button>
+    </div>
+
+    <p class="hint center">MATHA MOTA AI · v1.0</p>
+  </section>
+
+</main>
+
+<nav class="nav" id="nav">
+  <button type="button" data-tab="chat" class="active"><i>💬</i><span data-i18n="nav_chat">চ্যাট</span></button>
+  <button type="button" data-tab="planner"><i>✅</i><span data-i18n="nav_planner">প্ল্যানার</span></button>
+  <button type="button" data-tab="reminders"><i>⏰</i><span data-i18n="nav_reminders">রিমাইন্ডার</span></button>
+  <button type="button" data-tab="memory"><i>🧠</i><span data-i18n="nav_memory">স্মৃতি</span></button>
+  <button type="button" data-tab="phone"><i>📱</i><span data-i18n="nav_phone">ফোন</span></button>
+  <button type="button" data-tab="settings"><i>⚙️</i><span data-i18n="nav_settings">সেটিংস</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
