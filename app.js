@@ -48,7 +48,15 @@ const I18N = {
     vd_max: 'সর্বোচ্চ ১২টা ছবি', vd_rendering: 'ভিডিও বানানো হচ্ছে… অ্যাপ থেকে বের হবেন না', vd_done: 'ভিডিও তৈরি হয়েছে 🎉',
     vd_cancelled: 'বাতিল করা হয়েছে', vd_stop: '⏹ বাতিল করুন', vd_make: '🎬 ভিডিও বানাও', vd_empty: 'কোনো ছবি যোগ করা হয়নি',
     vd_sec: 'সেকেন্ড', vd_audio_remove: 'সরাও', vd_saved: 'ভিডিও ডাউনলোড হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন',
-    vd_fail: 'ভিডিও বানানো যায়নি', vd_cap_ph: 'এই ছবির নিচে লেখা (ঐচ্ছিক)', vd_gen_wait: 'ছবি বানাচ্ছি…'
+    vd_fail: 'ভিডিও বানানো যায়নি', vd_cap_ph: 'এই ছবির নিচে লেখা (ঐচ্ছিক)', vd_gen_wait: 'ছবি বানাচ্ছি…',
+    cv_untitled: 'নতুন চ্যাট', cv_msgs: 'টি বার্তা', cv_none: 'কোনো চ্যাট পাওয়া যায়নি', cv_busy: 'উত্তর আসা পর্যন্ত অপেক্ষা করুন', confirm_conv_del: 'এই চ্যাটটা মুছে ফেলবেন?',
+    rm_snooze: '💤 ১০ মিনিট পরে', rm_snoozed: 'রিমাইন্ডার ১০ মিনিট পরে আবার আসবে', rp_label_daily: '🔁 প্রতিদিন', rp_label_weekly: '🔁 প্রতি সপ্তাহে',
+    file_big: 'ফাইল অনেক বড় (সর্বোচ্চ ১০ MB)', file_err: 'ফাইল পড়া যায়নি', file_default: 'এই ফাইলটার সারাংশ দাও',
+    ex_empty: 'এই দিনে কোনো খরচ নেই', ex_day: 'এই দিনের খরচ', ex_month: 'এই মাসের খরচ', act_exp: 'খরচ লিখে রেখেছি',
+    dc_title: '📅 আজকের সারাংশ', dc_tasks: 'আজকের কাজ সম্পন্ন', dc_rem: 'আজকের রিমাইন্ডার', dc_none_rem: 'আজ আর কোনো রিমাইন্ডার নেই', dc_exp: 'আজকের খরচ', dc_weather: '🌤 আবহাওয়া দেখুন',
+    w_denied: 'লোকেশনের অনুমতি দিন (Chrome → সাইট সেটিংস)', w_fail: 'আবহাওয়া আনা যায়নি', w_nocity: 'শহর খুঁজে পাওয়া যায়নি', w_rain: 'বৃষ্টির সম্ভাবনা', w_today: 'আজ', w_here: 'আপনার এলাকা',
+    vd_story_wait: 'গল্প সাজাচ্ছি…', vd_story_img: 'ছবি', vd_story_fail: 'গল্প বানানো যায়নি, আবার চেষ্টা করুন', vd_story_done: 'দৃশ্য তৈরি হয়েছে। লেখা ঠিক করে "ভিডিও বানাও" চাপুন।',
+    bk_done: 'ব্যাকআপ ফাইল নামানো হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন', bk_bad: 'এটা সঠিক ব্যাকআপ ফাইল নয়', bk_confirm: 'বর্তমান সব ডেটা ব্যাকআপের ডেটা দিয়ে বদলে যাবে। এগিয়ে যাবেন?', bk_restored: 'ডেটা ফিরে এসেছে'
   },
   en: {
     nav_chat: 'Chat', nav_planner: 'Planner', nav_reminders: 'Remind', nav_memory: 'Memory', nav_phone: 'Phone', nav_settings: 'Settings',
@@ -107,6 +115,20 @@ const I18N = {
     vd_cancelled: 'Cancelled', vd_stop: '⏹ Cancel', vd_make: '🎬 Make video', vd_empty: 'No pictures added',
     vd_sec: 'sec', vd_audio_remove: 'Remove', vd_saved: 'Video downloaded — check your phone\'s Downloads folder',
     vd_fail: 'Could not create the video', vd_cap_ph: 'Caption for this picture (optional)', vd_gen_wait: 'Creating picture…',
+    cv_untitled: 'New chat', cv_msgs: 'messages', cv_none: 'No chats found', cv_busy: 'Please wait for the answer', confirm_conv_del: 'Delete this chat?',
+    rm_snooze: '💤 In 10 minutes', rm_snoozed: 'Reminder will come again in 10 minutes', rp_label_daily: '🔁 Daily', rp_label_weekly: '🔁 Weekly',
+    file_big: 'File is too large (max 10 MB)', file_err: 'Could not read the file', file_default: 'Summarize this file',
+    ex_empty: 'No expenses on this day', ex_day: 'This day', ex_month: 'This month', act_exp: 'Expense recorded',
+    dc_title: '📅 Today\'s summary', dc_tasks: 'Tasks done today', dc_rem: 'Reminders today', dc_none_rem: 'No more reminders today', dc_exp: 'Spent today', dc_weather: '🌤 Show weather',
+    w_denied: 'Please allow location (Chrome → Site settings)', w_fail: 'Could not get the weather', w_nocity: 'City not found', w_rain: 'rain chance', w_today: 'today', w_here: 'Your area',
+    vd_story_wait: 'Writing the story…', vd_story_img: 'Picture', vd_story_fail: 'Could not create the story, try again', vd_story_done: 'Scenes are ready. Edit the captions, then tap "Make video".',
+    bk_done: 'Backup file downloaded — check your phone\'s Downloads folder', bk_bad: 'This is not a valid backup file', bk_confirm: 'All current data will be replaced by the backup. Continue?', bk_restored: 'Data restored',
+    cv_title: 'Your chats', cv_search_ph: 'Search…', cv_new: '➕ New chat', cv_open: '📂 Chats',
+    rm_repeat_label: 'Repeat', rp_none: 'Once', rp_daily: 'Every day', rp_weekly: 'Every week',
+    ex_title: '💰 Expenses', ex_amt_ph: 'Amount', ex_note_ph: 'What for?', ex_add: 'Add expense',
+    vd_story_label: '📖 Full slideshow from a story or topic', vd_story_ph: 'e.g. A village boy\'s dream', vd_story_btn: '✨ Create scenes and pictures',
+    bk_title: 'Backup', bk_withkey: 'Include API key in backup', bk_export: '💾 Back up', bk_import: '📥 Restore',
+    bk_hint: 'Chats, memory, reminders, planner and expenses are saved in one file. If you include the API key, do not share the file. After changing phones or clearing Chrome data you can restore everything from this file.',
     nav_video: 'Video', vd_title: 'Slideshow Video', vd_add_photo: '🖼️ Pictures from gallery', vd_add_audio: '🎵 Add music / voice',
     vd_ai_label: 'Create a picture with AI and add it', vd_ai_ph: 'e.g. sunset on a village river', vd_gen: '🎨 Create picture and add',
     vd_size_label: 'Video size', vd_size_p: 'Tall 9:16 (Reels / Shorts)', vd_size_l: 'Wide 16:9 (YouTube)', vd_size_s: 'Square 1:1',
@@ -136,7 +158,10 @@ const DEFAULTS = {
   imgProvider: 'pollinations', imgModel: 'gemini-3.1-flash-lite-image', wakeWord: 'মাথা মোটা'
 };
 let settings = Object.assign({}, DEFAULTS, LS.get('mm_settings', {}));
-let chat = LS.get('mm_chat', []);
+let chat = [];
+let convs = LS.get('mm_convs', null);
+let curConv = LS.get('mm_cur', '');
+let expenses = LS.get('mm_exp', []);
 let memories = LS.get('mm_memories', []);
 let reminders = LS.get('mm_reminders', []);
 let tasks = LS.get('mm_tasks', []);
@@ -144,13 +169,21 @@ if (!Array.isArray(chat)) chat = [];
 if (!Array.isArray(memories)) memories = [];
 if (!Array.isArray(reminders)) reminders = [];
 if (!Array.isArray(tasks)) tasks = [];
+if (!Array.isArray(expenses)) expenses = [];
+initConvs();
 chat.forEach((m) => { if (m && m.gen && m.gen.state === 'loading') { m.gen.state = 'error'; m.gen.err = ''; } });
 
 const saveSettings = () => LS.set('mm_settings', settings);
-const saveChat = () => { if (chat.length > 100) chat = chat.slice(-100); LS.set('mm_chat', chat); };
+const saveChat = () => {
+  if (chat.length > 100) chat = chat.slice(-100);
+  LS.set('mm_conv_' + curConv, chat);
+  const c = convs.find((x) => x.id === curConv);
+  if (c) { c.ts = Date.now(); if (!c.title) c.title = titleOf(chat); LS.set('mm_convs', convs); }
+};
 const saveMem = () => LS.set('mm_memories', memories);
 const saveRem = () => LS.set('mm_reminders', reminders);
 const saveTasks = () => LS.set('mm_tasks', tasks);
+const saveExp = () => LS.set('mm_exp', expenses);
 
 /* ---------- Helpers ---------- */
 function t(k) {
@@ -204,12 +237,21 @@ function toast(msg, ms = 2600) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => box.classList.remove('show'), ms);
 }
-function banner(msg) {
+let bannerTimer = null;
+function banner(msg, r) {
   const b = $('#banner');
-  b.textContent = msg;
+  b.innerHTML = '';
+  b.appendChild(el('div', null, msg));
+  if (r) {
+    const sn = el('button', 'btn small', t('rm_snooze'));
+    sn.type = 'button';
+    sn.onclick = (ev) => { ev.stopPropagation(); snoozeReminder(r); b.classList.add('hidden'); };
+    b.appendChild(sn);
+  }
   b.classList.remove('hidden');
   b.onclick = () => b.classList.add('hidden');
-  setTimeout(() => b.classList.add('hidden'), 15000);
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => b.classList.add('hidden'), 30000);
 }
 
 /* ---------- i18n apply ---------- */
@@ -242,6 +284,180 @@ function showTab(name) {
   if (name === 'memory') renderMemory();
   if (name === 'phone') renderInfo();
   if (name === 'video') renderVideoList();
+}
+
+/* ---------- Conversations + backup (v1.4) ---------- */
+function titleOf(msgs) {
+  const m = (msgs || []).find((x) => x && x.role === 'user');
+  return m ? String(m.text || '').replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+}
+function lsKeys() {
+  const out = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k) out.push(k); } } catch (e) { /* ignore */ }
+  return out;
+}
+function lsRemove(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+function loadConv(id) {
+  const m = LS.get('mm_conv_' + id, []);
+  const arr = Array.isArray(m) ? m : [];
+  arr.forEach((x) => { if (x && x.gen && x.gen.state === 'loading') { x.gen.state = 'error'; x.gen.err = ''; } });
+  return arr;
+}
+function initConvs() {
+  if (!Array.isArray(convs)) convs = [];
+  if (!convs.length) {
+    const old = LS.get('mm_chat', []);
+    const id = uid();
+    const msgs = Array.isArray(old) ? old : [];
+    convs = [{ id, title: titleOf(msgs), ts: Date.now() }];
+    curConv = id;
+    LS.set('mm_conv_' + id, msgs);
+    LS.set('mm_convs', convs);
+    LS.set('mm_cur', curConv);
+    lsRemove('mm_chat');
+  }
+  if (!convs.some((c) => c.id === curConv)) { curConv = convs[0].id; LS.set('mm_cur', curConv); }
+  chat = loadConv(curConv);
+}
+function convMatches(title, msgs, q) {
+  if (!q) return true;
+  const hay = (String(title || '') + ' ' + (msgs || []).map((m) => (m && m.text) || '').join(' ')).toLowerCase();
+  return hay.indexOf(String(q).toLowerCase()) >= 0;
+}
+function newConv() {
+  if (busy) { toast(t('cv_busy')); return; }
+  stopSpeak();
+  if (!chat.length) { closeConvPanel(); renderChat(); return; }
+  saveChat();
+  const id = uid();
+  convs.unshift({ id, title: '', ts: Date.now() });
+  curConv = id;
+  chat = [];
+  LS.set('mm_conv_' + id, chat);
+  LS.set('mm_convs', convs);
+  LS.set('mm_cur', curConv);
+  closeConvPanel();
+  showTab('chat');
+  renderChat();
+}
+function switchConv(id) {
+  if (busy) { toast(t('cv_busy')); return; }
+  if (id === curConv) { closeConvPanel(); return; }
+  stopSpeak();
+  const dropEmpty = !chat.length ? curConv : '';
+  saveChat();
+  if (dropEmpty) { convs = convs.filter((c) => c.id !== dropEmpty); lsRemove('mm_conv_' + dropEmpty); }
+  curConv = id;
+  chat = loadConv(id);
+  LS.set('mm_convs', convs);
+  LS.set('mm_cur', curConv);
+  closeConvPanel();
+  showTab('chat');
+  renderChat();
+}
+function deleteConv(id) {
+  if (busy) { toast(t('cv_busy')); return; }
+  if (!confirm(t('confirm_conv_del'))) return;
+  lsRemove('mm_conv_' + id);
+  convs = convs.filter((c) => c.id !== id);
+  if (!convs.length) {
+    const nid = uid();
+    convs = [{ id: nid, title: '', ts: Date.now() }];
+    LS.set('mm_conv_' + nid, []);
+  }
+  if (id === curConv || !convs.some((c) => c.id === curConv)) { curConv = convs[0].id; chat = loadConv(curConv); renderChat(); }
+  LS.set('mm_convs', convs);
+  LS.set('mm_cur', curConv);
+  renderConvList();
+}
+function openConvPanel() {
+  $('#convPanel').classList.remove('hidden');
+  $('#cvSearch').value = '';
+  renderConvList();
+}
+function closeConvPanel() { $('#convPanel').classList.add('hidden'); }
+function renderConvList() {
+  const q = ($('#cvSearch').value || '').trim();
+  const ul = $('#cvList');
+  ul.innerHTML = '';
+  let shown = 0;
+  convs.slice().sort((a, b) => b.ts - a.ts).forEach((c) => {
+    const msgs = c.id === curConv ? chat : loadConv(c.id);
+    if (!convMatches(c.title, msgs, q)) return;
+    shown++;
+    const li = el('li', 'item' + (c.id === curConv ? ' cv-current' : ''));
+    const body = el('div', 'grow');
+    body.style.cursor = 'pointer';
+    body.appendChild(el('div', 'title', c.title || t('cv_untitled')));
+    body.appendChild(el('div', 'sub', fmtDate(c.ts) + ' • ' + n(msgs.length) + ' ' + t('cv_msgs')));
+    body.onclick = () => switchConv(c.id);
+    const del = el('button', 'icon-btn small', '🗑');
+    del.type = 'button';
+    del.setAttribute('aria-label', t('del'));
+    del.onclick = () => deleteConv(c.id);
+    li.append(body, del);
+    ul.appendChild(li);
+  });
+  if (!shown) ul.appendChild(el('li', 'empty', t('cv_none')));
+}
+
+function buildBackup(withKey) {
+  saveChat();
+  const st = Object.assign({}, settings);
+  if (!withKey) delete st.apiKey;
+  return {
+    app: 'matha-mota-ai', version: '1.4', exported: new Date().toISOString(),
+    settings: st, memories, reminders, tasks, expenses, cur: curConv,
+    convs: convs.map((c) => ({ id: c.id, title: c.title, ts: c.ts, messages: c.id === curConv ? chat : loadConv(c.id) }))
+  };
+}
+function restoreBackup(b) {
+  if (!b || b.app !== 'matha-mota-ai') throw new Error(t('bk_bad'));
+  const arr = (x) => (Array.isArray(x) ? x : []);
+  lsKeys().filter((k) => k.indexOf('mm_conv_') === 0).forEach(lsRemove);
+  const st = Object.assign({}, DEFAULTS, b.settings || {});
+  if (!st.apiKey) st.apiKey = settings.apiKey;
+  LS.set('mm_settings', st);
+  LS.set('mm_memories', arr(b.memories));
+  LS.set('mm_reminders', arr(b.reminders));
+  LS.set('mm_tasks', arr(b.tasks));
+  LS.set('mm_exp', arr(b.expenses));
+  const clean = (x) => String(x).replace(/[^\w-]/g, '');
+  const cl = arr(b.convs).filter((c) => c && c.id && clean(c.id));
+  const list = cl.map((c) => ({ id: clean(c.id), title: String(c.title || ''), ts: Number(c.ts) || Date.now() }));
+  cl.forEach((c) => LS.set('mm_conv_' + clean(c.id), arr(c.messages)));
+  LS.set('mm_convs', list);
+  LS.set('mm_cur', list.some((c) => c.id === clean(b.cur || '')) ? clean(b.cur) : (list[0] ? list[0].id : ''));
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function exportBackup() {
+  try {
+    const data = buildBackup($('#bkKey').checked);
+    downloadBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), 'matha-mota-backup-' + todayStr() + '.json');
+    toast(t('bk_done'), 5000);
+  } catch (e) { toast(t('err_generic')); }
+}
+async function importBackupFile(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text());
+    if (!obj || obj.app !== 'matha-mota-ai') { toast(t('bk_bad'), 4000); return; }
+    if (!confirm(t('bk_confirm'))) return;
+    restoreBackup(obj);
+    toast(t('bk_restored'), 3000);
+    setTimeout(() => location.reload(), 900);
+  } catch (e) { toast(t('bk_bad'), 4000); }
 }
 
 /* ---------- Orb state ---------- */
@@ -308,10 +524,11 @@ function renderChat() {
     const w = el('div', 'msg ai');
     w.textContent = t('welcome');
     box.appendChild(w);
+    box.appendChild(dailyCard());
   }
   chat.forEach((m, i) => {
     const d = el('div', 'msg ' + (m.role === 'user' ? 'user' : 'ai'));
-    d.innerHTML = fmt((m.hasImage ? '📷 ' : '') + m.text);
+    d.innerHTML = fmt((m.attach ? m.attach + ' ' : (m.hasImage ? '📷 ' : '')) + m.text);
     if (m.role !== 'user') {
       if (m.gen) d.appendChild(genBlock(m, i));
       const a = el('div', 'msg-actions');
@@ -352,6 +569,7 @@ function buildSystem() {
     'You have tools. Call create_reminder when the user asks to be reminded of something (work out the exact future date and time from the current time; if the time is unclear, ask the user instead of guessing). ' +
     'Call save_memory only when the user explicitly asks you to remember something about them. Call add_task when the user wants a task or to-do added to their planner. ' +
     'Call generate_image when the user asks you to create, draw, generate or make an image, picture, photo, logo, poster or illustration; write its prompt in English with rich visual detail, translating from Bengali if needed. ' +
+    'Call add_expense when the user says they spent money. Call get_weather when the user asks about the weather (pass city only if they name a place). You may set repeat to daily or weekly on create_reminder when the user asks for a repeating reminder. ' +
     'Never claim you did one of these things unless you called the tool. You may add a short friendly sentence in the user\'s language along with a tool call.';
   if (settings.useMemory && memories.length) {
     s += '\nThings the user saved for you to remember (use only when relevant):\n' +
@@ -362,7 +580,11 @@ function buildSystem() {
 function buildContents(img) {
   let list = chat.slice(-14).map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
   while (list.length && list[0].role !== 'user') list.shift();
-  if (img && list.length) list[list.length - 1].parts.push({ inlineData: { mimeType: img.mime, data: img.data } });
+  if (img && list.length) {
+    const last = list[list.length - 1];
+    if (img.kind === 'text') last.parts.push({ text: '[' + (img.name || 'file') + ']\n' + img.text });
+    else last.parts.push({ inlineData: { mimeType: img.mime, data: img.data } });
+  }
   return list;
 }
 
@@ -417,11 +639,35 @@ const TOOLS = [{
   ]
 }];
 
-async function askGemini(contents, system, withTools) {
+TOOLS[0].functionDeclarations[0].parameters.properties.repeat = {
+  type: 'string', enum: ['none', 'daily', 'weekly'], description: 'How often the reminder repeats; use none unless the user asks for a repeating reminder'
+};
+TOOLS[0].functionDeclarations.push(
+  {
+    name: 'add_expense',
+    description: 'Record money the user spent (amount in Bangladeshi taka unless they say otherwise).',
+    parameters: {
+      type: 'object',
+      properties: {
+        amount: { type: 'number', description: 'Amount spent' },
+        note: { type: 'string', description: 'What it was spent on, in the user\'s language' }
+      },
+      required: ['amount']
+    }
+  },
+  {
+    name: 'get_weather',
+    description: 'Get the current weather and today\'s forecast. Pass city only if the user names a place; leave it empty to use the user\'s current location.',
+    parameters: { type: 'object', properties: { city: { type: 'string', description: 'City name in English, optional' } } }
+  }
+);
+
+async function askGemini(contents, system, withTools, extra) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 45000);
   const body = { systemInstruction: { parts: [{ text: system }] }, contents };
   if (withTools) body.tools = TOOLS;
+  if (extra) Object.assign(body, extra);
   let res;
   try {
     res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(settings.model.trim()) + ':generateContent', {
@@ -471,10 +717,11 @@ function runAction(c) {
       const at = new Date(String(a.datetime || '').replace(' ', 'T')).getTime();
       if (!title || isNaN(at)) return '⚠️ ' + t('act_bad');
       if (at <= Date.now()) return '⚠️ ' + t('rm_past');
-      reminders.push({ id: uid(), title, at, done: false, notified: false });
+      const repeat = a.repeat === 'daily' || a.repeat === 'weekly' ? a.repeat : 'none';
+      reminders.push({ id: uid(), title, at, done: false, notified: false, repeat });
       saveRem();
       renderReminders();
-      let msg = '⏰ ' + t('act_rem') + ': ' + title + ' — ' + fmtDate(at);
+      let msg = '⏰ ' + t('act_rem') + ': ' + title + ' — ' + fmtDate(at) + (repeat !== 'none' ? ' ' + t(repeat === 'daily' ? 'rp_label_daily' : 'rp_label_weekly') : '');
       if ('Notification' in window && Notification.permission === 'default') msg += '\n' + t('notif_hint');
       return msg;
     }
@@ -485,6 +732,17 @@ function runAction(c) {
       saveMem();
       renderMemory();
       return '🧠 ' + t('act_mem') + ': ' + text;
+    }
+    if (c.name === 'add_expense') {
+      const amount = Number(a.amount);
+      if (!(amount > 0) || amount > 1e9) return '⚠️ ' + t('act_bad');
+      expenses.push({ id: uid(), amount, note: String(a.note || '').trim().slice(0, 80), date: todayStr(), ts: Date.now() });
+      saveExp();
+      renderPlanner();
+      return '💰 ' + t('act_exp') + ': ' + fmtMoney(amount) + (a.note ? ' — ' + String(a.note).trim().slice(0, 80) : '');
+    }
+    if (c.name === 'get_weather') {
+      return fetchWeather(String(a.city || '').trim().slice(0, 60)).catch((e) => '⚠️ ' + ((e && e.message) || t('w_fail')));
     }
     if (c.name === 'add_task') {
       const text = String(a.text || '').trim().slice(0, 200);
@@ -612,9 +870,19 @@ function renderPreview() {
   if (!pendingImage) {
     box.classList.add('hidden');
     $('#imgThumb').removeAttribute('src');
+    $('#fileName').textContent = '';
     return;
   }
-  $('#imgThumb').src = pendingImage.url;
+  const isImg = !pendingImage.kind || pendingImage.kind === 'image';
+  if (isImg) {
+    $('#imgThumb').src = pendingImage.url;
+    $('#imgThumb').classList.remove('hidden');
+    $('#fileName').textContent = '';
+  } else {
+    $('#imgThumb').removeAttribute('src');
+    $('#imgThumb').classList.add('hidden');
+    $('#fileName').textContent = '📄 ' + (pendingImage.name || '');
+  }
   box.classList.remove('hidden');
 }
 function loadImage(file) {
@@ -631,7 +899,7 @@ function loadImage(file) {
       cv.getContext('2d').drawImage(im, 0, 0, w, h);
       URL.revokeObjectURL(objUrl);
       const dataUrl = cv.toDataURL('image/jpeg', 0.82);
-      resolve({ mime: 'image/jpeg', data: dataUrl.split(',')[1], url: dataUrl });
+      resolve({ kind: 'image', mime: 'image/jpeg', data: dataUrl.split(',')[1], url: dataUrl });
     };
     im.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('image')); };
     im.src = objUrl;
@@ -666,7 +934,9 @@ async function send(text) {
   busy = true;
   $('#sendBtn').disabled = true;
   stopSpeak();
-  chat.push({ role: 'user', text: text || t('img_default'), hasImage: !!img, ts: Date.now() });
+  const attach = img ? (!img.kind || img.kind === 'image' ? '📷' : '📄 ' + (img.name || '')) : '';
+  const defText = img && img.kind && img.kind !== 'image' ? t('file_default') : t('img_default');
+  chat.push({ role: 'user', text: text || defText, hasImage: !!img, attach, ts: Date.now() });
   saveChat();
   renderChat();
   $('#chatInput').value = '';
@@ -679,10 +949,10 @@ async function send(text) {
     const r = await askGemini(buildContents(img), buildSystem(), true);
     const notes = [];
     let genReq = '';
-    r.calls.forEach((c) => {
+    for (const c of r.calls) {
       if (c.name === 'generate_image') genReq = String((c.args && c.args.prompt) || '').trim().slice(0, 900);
-      else notes.push(runAction(c));
-    });
+      else notes.push(await runAction(c));
+    }
     let out = [r.text].concat(notes).filter(Boolean).join('\n\n');
     if (!out && genReq) out = '🎨 ' + t('img_ok');
     if (!out) throw new Error(t('err_empty'));
@@ -959,7 +1229,7 @@ function stopSpeak() {
 const MAX_SLIDES = 12;
 let videoSlides = []; // { id, src, im, caption }
 let videoAudio = null; // { name, url, duration }
-const vd = { busy: false, cancel: false, resultUrl: '', resultName: '' };
+const vd = { busy: false, cancel: false, story: false, resultUrl: '', resultName: '' };
 
 function vdSize() {
   const v = $('#vdSize').value;
@@ -1254,6 +1524,212 @@ function saveVideo() {
   toast(t('vd_saved'), 5000);
 }
 
+/* ---------- Expenses, weather, daily card (v1.4) ---------- */
+function fmtMoney(x) { return '৳' + n(Number(x).toLocaleString('en-US', { maximumFractionDigits: 2 })); }
+function renderExpenses() {
+  const d = $('#plDate').value || todayStr();
+  const list = expenses.filter((x) => x.date === d);
+  const ul = $('#exList');
+  ul.innerHTML = '';
+  if (!list.length) ul.appendChild(el('li', 'empty', t('ex_empty')));
+  list.forEach((x) => {
+    const li = el('li', 'item');
+    const body = el('div', 'grow');
+    body.appendChild(el('div', 'title', fmtMoney(x.amount) + (x.note ? ' — ' + x.note : '')));
+    const del = el('button', 'icon-btn small', '🗑');
+    del.type = 'button';
+    del.setAttribute('aria-label', t('del'));
+    del.onclick = () => { expenses = expenses.filter((y) => y.id !== x.id); saveExp(); renderExpenses(); };
+    li.append(body, del);
+    ul.appendChild(li);
+  });
+  const dayTotal = list.reduce((a, x) => a + x.amount, 0);
+  const month = d.slice(0, 7);
+  const monthTotal = expenses.filter((x) => String(x.date).indexOf(month) === 0).reduce((a, x) => a + x.amount, 0);
+  $('#exStat').textContent = t('ex_day') + ': ' + fmtMoney(dayTotal) + ' • ' + t('ex_month') + ': ' + fmtMoney(monthTotal);
+}
+
+const WMAP = {
+  0: ['পরিষ্কার আকাশ', 'Clear sky'], 1: ['প্রায় পরিষ্কার', 'Mostly clear'], 2: ['আংশিক মেঘলা', 'Partly cloudy'], 3: ['মেঘলা', 'Overcast'],
+  45: ['কুয়াশা', 'Fog'], 48: ['কুয়াশা', 'Fog'], 51: ['হালকা গুঁড়ি বৃষ্টি', 'Light drizzle'], 53: ['গুঁড়ি বৃষ্টি', 'Drizzle'], 55: ['ঘন গুঁড়ি বৃষ্টি', 'Heavy drizzle'],
+  61: ['হালকা বৃষ্টি', 'Light rain'], 63: ['বৃষ্টি', 'Rain'], 65: ['ভারী বৃষ্টি', 'Heavy rain'], 71: ['হালকা তুষারপাত', 'Light snow'], 73: ['তুষারপাত', 'Snow'], 75: ['ভারী তুষারপাত', 'Heavy snow'],
+  80: ['বৃষ্টির ঝাপটা', 'Rain showers'], 81: ['বৃষ্টির ঝাপটা', 'Rain showers'], 82: ['ভারী বৃষ্টির ঝাপটা', 'Heavy showers'],
+  95: ['বজ্রসহ বৃষ্টি', 'Thunderstorm'], 96: ['বজ্রসহ শিলাবৃষ্টি', 'Thunderstorm with hail'], 99: ['বজ্রসহ শিলাবৃষ্টি', 'Thunderstorm with hail']
+};
+function wdesc(code) { const e = WMAP[code]; return e ? e[settings.lang === 'bn' ? 0 : 1] : ''; }
+async function fetchWeather(city) {
+  let lat, lon, name = '';
+  try {
+    if (city) {
+      const gr = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=en&format=json');
+      const gd = await gr.json();
+      const p = gd && gd.results && gd.results[0];
+      if (!p) throw new Error(t('w_nocity'));
+      lat = p.latitude; lon = p.longitude; name = p.name || city;
+    } else {
+      if (!navigator.geolocation) throw new Error(t('w_fail'));
+      const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 15000, maximumAge: 600000 }));
+      lat = pos.coords.latitude; lon = pos.coords.longitude;
+    }
+  } catch (e) {
+    if (e && e.code === 1) throw new Error(t('w_denied'));
+    throw new Error((e && e.message) || t('w_fail'));
+  }
+  let data;
+  try {
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+      '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1');
+    if (!r.ok) throw new Error('http');
+    data = await r.json();
+  } catch (e) { throw new Error(t('w_fail')); }
+  const cur = data && data.current;
+  const day = data && data.daily;
+  if (!cur) throw new Error(t('w_fail'));
+  let s = '🌤 ' + (name || t('w_here')) + ': ' + n(Math.round(cur.temperature_2m)) + '°C, ' + wdesc(cur.weather_code);
+  if (day && day.temperature_2m_max) {
+    s += ' — ' + t('w_today') + ' ' + n(Math.round(day.temperature_2m_min[0])) + '°–' + n(Math.round(day.temperature_2m_max[0])) + '°C';
+    if (day.precipitation_probability_max && day.precipitation_probability_max[0] != null) s += ', ' + t('w_rain') + ' ' + n(day.precipitation_probability_max[0]) + '%';
+  }
+  return s;
+}
+let weatherLine = '';
+function dailyCard() {
+  const box = el('div', 'msg ai daily');
+  const today = todayStr();
+  const tl = tasks.filter((x) => x.date === today);
+  const done = tl.filter((x) => x.done).length;
+  const exp = expenses.filter((x) => x.date === today).reduce((a, x) => a + x.amount, 0);
+  const endDay = new Date(); endDay.setHours(23, 59, 59, 999);
+  const now = Date.now();
+  const rem = reminders.filter((r) => !r.done && r.at >= now && r.at <= endDay.getTime()).sort((a, b) => a.at - b.at);
+  box.appendChild(el('div', 'title', t('dc_title')));
+  box.appendChild(el('div', null, '✅ ' + t('dc_tasks') + ': ' + n(done) + '/' + n(tl.length)));
+  let remText = '⏰ ' + t('dc_none_rem');
+  if (rem.length) {
+    remText = '⏰ ' + t('dc_rem') + ': ' + rem.slice(0, 3).map((r) => {
+      let tm = '';
+      try { tm = new Date(r.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' }); } catch (e) { tm = ''; }
+      return tm + ' ' + r.title;
+    }).join(' • ');
+  }
+  box.appendChild(el('div', null, remText));
+  box.appendChild(el('div', null, '💰 ' + t('dc_exp') + ': ' + fmtMoney(exp)));
+  const w = el('div', 'dc-weather', weatherLine);
+  box.appendChild(w);
+  const b = el('button', 'btn small', t('dc_weather'));
+  b.type = 'button';
+  b.onclick = async () => {
+    b.disabled = true;
+    try { weatherLine = await fetchWeather(''); w.textContent = weatherLine; } catch (e) { w.textContent = '⚠️ ' + ((e && e.message) || t('w_fail')); }
+    b.disabled = false;
+  };
+  box.appendChild(b);
+  return box;
+}
+
+/* ---------- Repeating reminders + snooze (v1.4) ---------- */
+function nextOccurrence(at, repeat, now) {
+  if (repeat !== 'daily' && repeat !== 'weekly') return 0;
+  const d = new Date(at);
+  const days = repeat === 'daily' ? 1 : 7;
+  let guard = 0;
+  while (d.getTime() <= now && guard++ < 5000) d.setDate(d.getDate() + days);
+  return d.getTime();
+}
+function snoozeReminder(r) {
+  reminders.push({ id: uid(), title: r.title, at: Date.now() + 10 * 60000, done: false, notified: false, repeat: 'none' });
+  saveRem();
+  renderReminders();
+  toast(t('rm_snoozed'));
+}
+
+/* ---------- Files: PDF / text (v1.4) ---------- */
+function readAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(fr.error || new Error('read'));
+    fr.readAsDataURL(file);
+  });
+}
+async function onPickFile(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { toast(t('file_big')); return; }
+  try {
+    if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+      const du = await readAsDataURL(file);
+      pendingImage = { kind: 'pdf', mime: 'application/pdf', data: String(du).split(',')[1], name: file.name };
+    } else {
+      const txt = (await file.text()).slice(0, 40000);
+      if (!txt.trim()) { toast(t('file_err')); return; }
+      pendingImage = { kind: 'text', name: file.name, text: txt };
+    }
+    renderPreview();
+  } catch (e) { toast(t('file_err')); }
+}
+
+/* ---------- Story to slideshow (v1.4) ---------- */
+function parseScenes(txt) {
+  const s = String(txt || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  let data;
+  try { data = JSON.parse(s); } catch (e) {
+    const m = s.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+    try { data = JSON.parse(m ? m[0] : ''); } catch (e2) { throw new Error(t('vd_story_fail')); }
+  }
+  const arr = Array.isArray(data) ? data : (data && Array.isArray(data.scenes) ? data.scenes : []);
+  const out = arr.map((x) => ({
+    caption: String((x && x.caption) || '').trim().slice(0, 140),
+    image_prompt: String((x && (x.image_prompt || x.imagePrompt)) || '').trim().slice(0, 500)
+  })).filter((x) => x.image_prompt).slice(0, 8);
+  if (!out.length) throw new Error(t('vd_story_fail'));
+  return out;
+}
+async function generateSlideImage(p) {
+  if (settings.imgProvider === 'gemini') return genGeminiImage(p);
+  return urlToBlobUrl(await genPollinations(p));
+}
+async function vdStory() {
+  if (vd.busy || vd.story) return;
+  const topic = $('#vdStory').value.trim();
+  if (!topic) { toast(t('empty_q')); return; }
+  if (!settings.apiKey.trim()) { toast(t('no_key'), 3500); showTab('settings'); return; }
+  const btn = $('#vdStoryBtn');
+  const stat = $('#vdStat');
+  vd.story = true;
+  btn.disabled = true;
+  try {
+    stat.textContent = t('vd_story_wait');
+    const prompt = 'Topic: ' + topic + '\n\nCreate a slideshow video story with exactly 5 scenes. ' +
+      'For each scene write a short caption in Bengali (maximum 14 words) and an image_prompt in English describing the picture. ' +
+      'Use the same visual style in every image_prompt (for example: warm watercolor illustration). ' +
+      'Return only JSON in this shape: {"scenes":[{"caption":"...","image_prompt":"..."}]}';
+    const r = await askGemini([{ role: 'user', parts: [{ text: prompt }] }], 'You are a creative storyboard writer. Output valid JSON only.', false, { generationConfig: { responseMimeType: 'application/json' } });
+    const scenes = parseScenes(r.text);
+    let made = 0, failed = 0;
+    for (let i = 0; i < scenes.length; i++) {
+      if (videoSlides.length >= MAX_SLIDES) { toast(t('vd_max')); break; }
+      stat.textContent = t('vd_story_img') + ' ' + n(i + 1) + '/' + n(scenes.length);
+      try {
+        const src = await generateSlideImage(scenes[i].image_prompt);
+        await addSlide(src, scenes[i].caption);
+        made++;
+        renderVideoList();
+      } catch (e) {
+        failed++;
+        toast((e && e.message) || t('img_fail'), 5000);
+        if (failed >= 2 && made === 0) break;
+      }
+      if (settings.imgProvider !== 'gemini' && i < scenes.length - 1) await new Promise((r2) => setTimeout(r2, 3000));
+    }
+    if (made) { toast(t('vd_story_done'), 5000); $('#vdStory').value = ''; }
+  } catch (e) { toast((e && e.message) || t('vd_story_fail'), 6000); }
+  stat.textContent = '';
+  btn.disabled = false;
+  vd.story = false;
+}
+
 /* ---------- Planner ---------- */
 function renderPlanner() {
   const date = $('#plDate').value || todayStr();
@@ -1281,6 +1757,7 @@ function renderPlanner() {
   const pct = list.length ? Math.round((done * 100) / list.length) : 0;
   $('#plBar').style.width = pct + '%';
   $('#plStat').textContent = n(done) + '/' + n(list.length) + ' ' + t('pl_done_of') + ' • ' + n(pct) + '%';
+  renderExpenses();
 }
 
 /* ---------- Reminders ---------- */
@@ -1311,7 +1788,7 @@ async function notify(title, body, id) {
 }
 function fireReminder(r) {
   const late = Date.now() - r.at > 120000 ? ' (' + t('rm_late') + ')' : '';
-  banner('⏰ ' + r.title + late);
+  banner('⏰ ' + r.title + late, r);
   notify(t('rm_due'), r.title + late, r.id);
   if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) { /* ignore */ } }
   if (settings.autoSpeak) speak(t('rm_due') + ': ' + r.title);
@@ -1320,7 +1797,12 @@ function checkReminders() {
   const now = Date.now();
   let changed = false;
   reminders.forEach((r) => {
-    if (!r.done && !r.notified && r.at <= now) { r.notified = true; changed = true; fireReminder(r); }
+    if (!r.done && !r.notified && r.at <= now) {
+      fireReminder(r);
+      const nx = nextOccurrence(r.at, r.repeat, now);
+      if (nx) { r.at = nx; r.notified = false; } else { r.notified = true; }
+      changed = true;
+    }
   });
   if (changed) { saveRem(); renderReminders(); }
 }
@@ -1336,6 +1818,7 @@ function renderReminders() {
     let cls = 'badge', label = t('rm_upcoming');
     if (r.done) { cls += ' ok'; label = t('rm_done'); } else if (r.at <= now) { cls += ' due'; label = t('rm_late'); }
     title.appendChild(el('span', cls, label));
+    if (r.repeat === 'daily' || r.repeat === 'weekly') title.appendChild(el('span', 'badge', t(r.repeat === 'daily' ? 'rp_label_daily' : 'rp_label_weekly')));
     body.append(title, el('div', 'sub', '🕒 ' + fmtDate(r.at)));
     const ok = el('button', 'icon-btn small', r.done ? '↩' : '✔');
     ok.type = 'button';
@@ -1447,6 +1930,28 @@ function init() {
   $('#vdGen').onclick = vdGenerate;
   $('#vdMake').onclick = makeVideo;
   $('#vdSave').onclick = saveVideo;
+  $('#vdStoryBtn').onclick = vdStory;
+  $('#fileBtn').onclick = () => $('#fileInput').click();
+  $('#fileInput').addEventListener('change', onPickFile);
+  $('#cvOpen').onclick = openConvPanel;
+  $('#cvClose').onclick = closeConvPanel;
+  $('#cvNew').onclick = newConv;
+  $('#cvNewTop').onclick = newConv;
+  $('#cvSearch').addEventListener('input', renderConvList);
+  $('#convPanel').addEventListener('click', (ev) => { if (ev.target.id === 'convPanel') closeConvPanel(); });
+  $('#exForm').onsubmit = (ev) => {
+    ev.preventDefault();
+    const amount = Number($('#exAmt').value);
+    if (!(amount > 0)) return;
+    expenses.push({ id: uid(), amount, note: $('#exNote').value.trim().slice(0, 80), date: $('#plDate').value || todayStr(), ts: Date.now() });
+    saveExp();
+    $('#exAmt').value = '';
+    $('#exNote').value = '';
+    renderExpenses();
+  };
+  $('#bkExport').onclick = exportBackup;
+  $('#bkImport').onclick = () => $('#bkInput').click();
+  $('#bkInput').addEventListener('change', importBackupFile);
   $('#chatInput').addEventListener('input', autoGrow);
   $('#messages').addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-act]');
@@ -1480,7 +1985,7 @@ function init() {
     const at = new Date($('#rmAt').value).getTime();
     if (!title || isNaN(at)) return;
     if (at <= Date.now()) { toast(t('rm_past')); return; }
-    reminders.push({ id: uid(), title, at, done: false, notified: false });
+    reminders.push({ id: uid(), title, at, done: false, notified: false, repeat: $('#rmRepeat').value || 'none' });
     saveRem();
     $('#rmText').value = '';
     $('#rmAt').value = toLocalInput(Date.now() + 10 * 60000);
@@ -1567,11 +2072,11 @@ function init() {
     btn.disabled = false;
   };
   $('#clearChat').onclick = () => {
-    if (confirm(t('confirm_chat'))) { chat = []; saveChat(); renderChat(); toast(t('cleared')); }
+    if (confirm(t('confirm_chat'))) { chat = []; const cc = convs.find((x) => x.id === curConv); if (cc) cc.title = ''; saveChat(); renderChat(); toast(t('cleared')); }
   };
   $('#clearAll').onclick = () => {
     if (!confirm(t('confirm_all'))) return;
-    try { ['mm_settings', 'mm_chat', 'mm_memories', 'mm_reminders', 'mm_tasks'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+    lsKeys().filter((k) => k.indexOf('mm_') === 0).forEach(lsRemove);
     location.reload();
   };
   $('#installBtn').onclick = async () => {

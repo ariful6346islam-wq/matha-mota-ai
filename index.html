@@ -32,17 +32,24 @@
       <div id="orb" class="orb" data-state="idle"></div>
       <div id="statusText" class="status"></div>
       <button id="hfBtn" class="hf-btn" type="button"></button>
+      <div class="hero-row">
+        <button id="cvOpen" class="hf-btn" type="button" data-i18n="cv_open">📂 চ্যাটগুলো</button>
+        <button id="cvNewTop" class="hf-btn" type="button" data-i18n="cv_new">➕ নতুন চ্যাট</button>
+      </div>
     </div>
     <div id="messages" class="messages"></div>
     <div id="chips" class="chips"></div>
     <div id="imgPreview" class="img-preview hidden">
       <img id="imgThumb" alt="">
+      <span id="fileName" class="file-name"></span>
       <button id="imgRemove" type="button" aria-label="Remove">✕</button>
     </div>
     <input id="imgInput" type="file" accept="image/*" class="hidden">
+    <input id="fileInput" type="file" accept="application/pdf,text/plain,.txt,.md,.csv,.json" class="hidden">
     <div class="composer">
       <button id="micBtn" class="icon-btn" type="button" aria-label="Microphone">🎤</button>
       <button id="imgBtn" class="icon-btn" type="button" aria-label="Photo">📷</button>
+      <button id="fileBtn" class="icon-btn" type="button" aria-label="File">📎</button>
       <textarea id="chatInput" rows="1" data-i18n-ph="chat_ph" placeholder="আপনার প্রশ্ন লিখুন…"></textarea>
       <button id="stopBtn" class="icon-btn hidden" type="button" aria-label="Stop">⏹</button>
       <button id="sendBtn" class="icon-btn primary" type="button" aria-label="Send">➤</button>
@@ -65,6 +72,17 @@
       </div>
     </form>
     <ul id="plList" class="list"></ul>
+
+    <h2 data-i18n="ex_title">💰 খরচের হিসাব</h2>
+    <div class="card"><div id="exStat" class="sub"></div></div>
+    <form id="exForm" class="card">
+      <div class="row">
+        <input id="exAmt" type="number" inputmode="decimal" min="0" step="0.01" required data-i18n-ph="ex_amt_ph" placeholder="টাকা">
+        <input id="exNote" type="text" maxlength="80" data-i18n-ph="ex_note_ph" placeholder="কীসের জন্য?">
+      </div>
+      <button class="btn" type="submit" data-i18n="ex_add">খরচ যোগ করুন</button>
+    </form>
+    <ul id="exList" class="list"></ul>
   </section>
 
   <!-- REMINDERS -->
@@ -77,6 +95,12 @@
     <form id="rmForm" class="card">
       <input id="rmText" type="text" maxlength="200" required data-i18n-ph="rm_text_ph" placeholder="কী মনে করাব?">
       <input id="rmAt" type="datetime-local" required>
+      <label data-i18n="rm_repeat_label">পুনরাবৃত্তি</label>
+      <select id="rmRepeat">
+        <option value="none" data-i18n="rp_none">একবার</option>
+        <option value="daily" data-i18n="rp_daily">প্রতিদিন</option>
+        <option value="weekly" data-i18n="rp_weekly">প্রতি সপ্তাহে</option>
+      </select>
       <button class="btn" type="submit" data-i18n="rm_add">রিমাইন্ডার সেট করুন</button>
     </form>
     <p class="hint" data-i18n="rm_hint">নোট: অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত অবস্থায় রিমাইন্ডার সবচেয়ে ভালো কাজ করে। অ্যাপ পুরোপুরি বন্ধ থাকলে অ্যান্ড্রয়েডে নোটিফিকেশন দেরিতে আসতে পারে বা নাও আসতে পারে।</p>
@@ -145,6 +169,11 @@
   <!-- VIDEO -->
   <section id="tab-video" class="tab">
     <h2 data-i18n="vd_title">স্লাইডশো ভিডিও</h2>
+    <div class="card">
+      <label data-i18n="vd_story_label">📖 গল্প বা বিষয় থেকে পুরো স্লাইডশো</label>
+      <textarea id="vdStory" rows="2" maxlength="300" data-i18n-ph="vd_story_ph" placeholder="যেমন: একটি ছোট্ট গ্রামের ছেলের স্বপ্ন"></textarea>
+      <button id="vdStoryBtn" class="btn small" type="button" data-i18n="vd_story_btn">✨ দৃশ্য ও ছবি বানাও</button>
+    </div>
     <div class="card">
       <div class="grid2">
         <button id="vdAddPhoto" class="btn small" type="button" data-i18n="vd_add_photo">🖼️ গ্যালারি থেকে ছবি</button>
@@ -253,12 +282,23 @@
     </div>
 
     <div class="card">
+      <h3 data-i18n="bk_title">ব্যাকআপ</h3>
+      <label class="check"><input id="bkKey" type="checkbox"> <span data-i18n="bk_withkey">ব্যাকআপে API Key-ও রাখো</span></label>
+      <div class="grid2">
+        <button id="bkExport" class="btn small" type="button" data-i18n="bk_export">💾 ব্যাকআপ নিন</button>
+        <button id="bkImport" class="btn small" type="button" data-i18n="bk_import">📥 ফেরত আনুন</button>
+      </div>
+      <input id="bkInput" type="file" accept="application/json,.json" class="hidden">
+      <p class="hint" data-i18n="bk_hint">চ্যাট, স্মৃতি, রিমাইন্ডার, প্ল্যানার ও খরচ একটা ফাইলে সেভ হবে। API Key ফাইলে রাখলে ফাইলটা কারও সাথে শেয়ার করবেন না। ফোন বদলালে বা Chrome-এর ডেটা মুছলে এই ফাইল দিয়ে সব ফিরিয়ে আনা যাবে।</p>
+    </div>
+
+    <div class="card">
       <h3 data-i18n="st_data">ডেটা</h3>
       <button id="clearChat" class="btn danger small" type="button" data-i18n="st_clearchat">চ্যাট মুছুন</button>
       <button id="clearAll" class="btn danger small" type="button" data-i18n="st_clearall">সব লোকাল ডেটা মুছুন</button>
     </div>
 
-    <p class="hint center">MATHA MOTA AI · v1.3</p>
+    <p class="hint center">MATHA MOTA AI · v1.4</p>
   </section>
 
 </main>
@@ -272,6 +312,18 @@
   <button type="button" data-tab="video"><i>🎬</i><span data-i18n="nav_video">ভিডিও</span></button>
   <button type="button" data-tab="settings"><i>⚙️</i><span data-i18n="nav_settings">সেটিংস</span></button>
 </nav>
+
+<div id="convPanel" class="panel hidden">
+  <div class="panel-box">
+    <div class="row between">
+      <h3 data-i18n="cv_title">আপনার চ্যাটগুলো</h3>
+      <button id="cvClose" class="icon-btn small" type="button" aria-label="Close">✕</button>
+    </div>
+    <input id="cvSearch" type="search" data-i18n-ph="cv_search_ph" placeholder="খুঁজুন…">
+    <button id="cvNew" class="btn small" type="button" data-i18n="cv_new">➕ নতুন চ্যাট</button>
+    <ul id="cvList" class="list" style="margin-top:10px"></ul>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
