@@ -244,3 +244,7 @@ label.check { display: flex; align-items: center; gap: 10px; color: var(--text);
 .daily .btn { align-self: flex-start; margin-top: 6px; }
 .dc-weather { font-size: .9rem; }
 .banner .btn { margin-top: 8px; background: rgba(255, 255, 255, .22); box-shadow: none; }
+
+/* v1.5 */
+.doc-box { margin-top: 8px; }
+.doc-box .btn { width: 100%; text-align: left; }

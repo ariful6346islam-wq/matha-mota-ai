@@ -31,7 +31,7 @@ const I18N = {
     already_installed: 'অ্যাপ আগেই ইনস্টল করা আছে', install_manual: 'Chrome-এর ⋮ মেনু → "Add to Home screen" বা "Install app" চাপুন', installed: 'ইনস্টল হয়েছে 🎉',
     bad_number: 'সঠিক নম্বর দিন', bad_mail: 'সঠিক ইমেইল দিন', empty_q: 'আগে কিছু লিখুন',
     battery: 'ব্যাটারি', online: 'অনলাইন', offline: 'অফলাইন', conn: 'সংযোগ', default_voice: 'স্বয়ংক্রিয়',
-    img_default: 'এই ছবিটা সম্পর্কে বলো', img_err: 'ছবি খোলা যায়নি', img_big: 'ছবি অনেক বড় (সর্বোচ্চ ২০ MB)', img_notimg: 'শুধু ছবি বাছুন', img_sent: 'ছবি',
+    img_default: 'এই ছবিটা ভালোভাবে দেখে সহজ বাংলায় সবকিছু বুঝিয়ে বলো', img_err: 'ছবি খোলা যায়নি', img_big: 'ছবি অনেক বড় (সর্বোচ্চ ২০ MB)', img_notimg: 'শুধু ছবি বাছুন', img_sent: 'ছবি',
     chip5: 'একটি পাহাড়ের উপর সূর্যোদয়ের ছবি বানাও', chip6: 'কাল সকাল ৮টায় ওষুধ খেতে মনে করাও',
     act_bad: 'কাজটি করা যায়নি (তথ্য অসম্পূর্ণ)', act_rem: 'রিমাইন্ডার সেট করেছি', act_mem: 'স্মৃতিতে সেভ করেছি', act_task: 'প্ল্যানারে যোগ করেছি',
     notif_hint: 'নোটিফিকেশন পেতে রিমাইন্ডার ট্যাবে "অনুমতি দিন" চাপুন।',
@@ -51,12 +51,18 @@ const I18N = {
     vd_fail: 'ভিডিও বানানো যায়নি', vd_cap_ph: 'এই ছবির নিচে লেখা (ঐচ্ছিক)', vd_gen_wait: 'ছবি বানাচ্ছি…',
     cv_untitled: 'নতুন চ্যাট', cv_msgs: 'টি বার্তা', cv_none: 'কোনো চ্যাট পাওয়া যায়নি', cv_busy: 'উত্তর আসা পর্যন্ত অপেক্ষা করুন', confirm_conv_del: 'এই চ্যাটটা মুছে ফেলবেন?',
     rm_snooze: '💤 ১০ মিনিট পরে', rm_snoozed: 'রিমাইন্ডার ১০ মিনিট পরে আবার আসবে', rp_label_daily: '🔁 প্রতিদিন', rp_label_weekly: '🔁 প্রতি সপ্তাহে',
-    file_big: 'ফাইল অনেক বড় (সর্বোচ্চ ১০ MB)', file_err: 'ফাইল পড়া যায়নি', file_default: 'এই ফাইলটার সারাংশ দাও',
+    file_big: 'ফাইল অনেক বড় (সর্বোচ্চ ১০ MB)', file_err: 'ফাইল পড়া যায়নি', file_default: 'এই ফাইলটা ভালোভাবে পড়ে সহজ বাংলায় সবকিছু বুঝিয়ে বলো: সারাংশ, মূল পয়েন্ট ও গুরুত্বপূর্ণ তথ্য।',
     ex_empty: 'এই দিনে কোনো খরচ নেই', ex_day: 'এই দিনের খরচ', ex_month: 'এই মাসের খরচ', act_exp: 'খরচ লিখে রেখেছি',
     dc_title: '📅 আজকের সারাংশ', dc_tasks: 'আজকের কাজ সম্পন্ন', dc_rem: 'আজকের রিমাইন্ডার', dc_none_rem: 'আজ আর কোনো রিমাইন্ডার নেই', dc_exp: 'আজকের খরচ', dc_weather: '🌤 আবহাওয়া দেখুন',
     w_denied: 'লোকেশনের অনুমতি দিন (Chrome → সাইট সেটিংস)', w_fail: 'আবহাওয়া আনা যায়নি', w_nocity: 'শহর খুঁজে পাওয়া যায়নি', w_rain: 'বৃষ্টির সম্ভাবনা', w_today: 'আজ', w_here: 'আপনার এলাকা',
     vd_story_wait: 'গল্প সাজাচ্ছি…', vd_story_img: 'ছবি', vd_story_fail: 'গল্প বানানো যায়নি, আবার চেষ্টা করুন', vd_story_done: 'দৃশ্য তৈরি হয়েছে। লেখা ঠিক করে "ভিডিও বানাও" চাপুন।',
-    bk_done: 'ব্যাকআপ ফাইল নামানো হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন', bk_bad: 'এটা সঠিক ব্যাকআপ ফাইল নয়', bk_confirm: 'বর্তমান সব ডেটা ব্যাকআপের ডেটা দিয়ে বদলে যাবে। এগিয়ে যাবেন?', bk_restored: 'ডেটা ফিরে এসেছে'
+    bk_done: 'ব্যাকআপ ফাইল নামানো হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন', bk_bad: 'এটা সঠিক ব্যাকআপ ফাইল নয়', bk_confirm: 'বর্তমান সব ডেটা ব্যাকআপের ডেটা দিয়ে বদলে যাবে। এগিয়ে যাবেন?', bk_restored: 'ডেটা ফিরে এসেছে',
+    aud_unsupported: 'এই অডিও ফরম্যাট চলে না। MP3, M4A, WAV, AAC, OGG বা FLAC ব্যবহার করুন।', aud_big: 'অডিও অনেক বড় (সর্বোচ্চ প্রায় ১৪ MB)। ছোট করে কেটে দিন।',
+    aud_default: 'এই অডিওটা মন দিয়ে শুনে সবকিছু সহজ বাংলায় বুঝিয়ে বলো: কী বিষয়ে কথা, মূল পয়েন্ট ও দরকারি তথ্য।',
+    vid_default: 'এই ভিডিওটা ভালোভাবে বিশ্লেষণ করে সহজ বাংলায় সবকিছু বুঝিয়ে বলো: কী ঘটছে, কী বলা হচ্ছে ও মূল পয়েন্ট।',
+    file_unsupported: 'এই ফাইল চলে না। PDF, ছবি, অডিও, ভিডিও বা টেক্সট ফাইল দিন।', file_reading: 'ফাইল পড়ছি…',
+    vd_decode: 'এই ভিডিও থেকে ছবি তোলা যায়নি। অন্য ফরম্যাট (MP4) চেষ্টা করুন।', vd_sampling: 'ভিডিও বড়, তাই এর থেকে ১২টি ছবি তুলে দেখছি (আওয়াজ ছাড়া)…',
+    pdf_making: 'PDF বানাচ্ছি…', pdf_saved: 'PDF নামানো হয়েছে — ফোনের Downloads ফোল্ডারে দেখুন', pdf_fail: 'PDF বানানো যায়নি', pdf_btn: '⬇ PDF নামান', pdf_made: 'PDF তৈরি হয়েছে', pdf_page: 'পৃষ্ঠা', pdf_default_title: 'MATHA MOTA AI-এর নথি'
   },
   en: {
     nav_chat: 'Chat', nav_planner: 'Planner', nav_reminders: 'Remind', nav_memory: 'Memory', nav_phone: 'Phone', nav_settings: 'Settings',
@@ -97,7 +103,7 @@ const I18N = {
     already_installed: 'App is already installed', install_manual: 'Tap Chrome ⋮ menu → "Add to Home screen" or "Install app"', installed: 'Installed 🎉',
     bad_number: 'Enter a valid number', bad_mail: 'Enter a valid email', empty_q: 'Type something first',
     battery: 'Battery', online: 'Online', offline: 'Offline', conn: 'Connection', default_voice: 'Automatic',
-    img_default: 'Tell me about this photo', img_err: 'Could not open the photo', img_big: 'Photo is too large (max 20 MB)', img_notimg: 'Please pick an image', img_sent: 'Photo',
+    img_default: 'Look at this picture carefully and explain everything in simple language', img_err: 'Could not open the photo', img_big: 'Photo is too large (max 20 MB)', img_notimg: 'Please pick an image', img_sent: 'Photo',
     chip5: 'Create a picture of a sunrise over a mountain', chip6: 'Remind me tomorrow at 8 AM to take my medicine',
     act_bad: 'Could not do that (missing details)', act_rem: 'Reminder set', act_mem: 'Saved to memory', act_task: 'Added to planner',
     notif_hint: 'To get notifications, tap "Allow" in the Reminders tab.',
@@ -117,7 +123,7 @@ const I18N = {
     vd_fail: 'Could not create the video', vd_cap_ph: 'Caption for this picture (optional)', vd_gen_wait: 'Creating picture…',
     cv_untitled: 'New chat', cv_msgs: 'messages', cv_none: 'No chats found', cv_busy: 'Please wait for the answer', confirm_conv_del: 'Delete this chat?',
     rm_snooze: '💤 In 10 minutes', rm_snoozed: 'Reminder will come again in 10 minutes', rp_label_daily: '🔁 Daily', rp_label_weekly: '🔁 Weekly',
-    file_big: 'File is too large (max 10 MB)', file_err: 'Could not read the file', file_default: 'Summarize this file',
+    file_big: 'File is too large (max 10 MB)', file_err: 'Could not read the file', file_default: 'Read this file carefully and explain everything in simple language: summary, key points and important details.',
     ex_empty: 'No expenses on this day', ex_day: 'This day', ex_month: 'This month', act_exp: 'Expense recorded',
     dc_title: '📅 Today\'s summary', dc_tasks: 'Tasks done today', dc_rem: 'Reminders today', dc_none_rem: 'No more reminders today', dc_exp: 'Spent today', dc_weather: '🌤 Show weather',
     w_denied: 'Please allow location (Chrome → Site settings)', w_fail: 'Could not get the weather', w_nocity: 'City not found', w_rain: 'rain chance', w_today: 'today', w_here: 'Your area',
@@ -127,6 +133,12 @@ const I18N = {
     rm_repeat_label: 'Repeat', rp_none: 'Once', rp_daily: 'Every day', rp_weekly: 'Every week',
     ex_title: '💰 Expenses', ex_amt_ph: 'Amount', ex_note_ph: 'What for?', ex_add: 'Add expense',
     vd_story_label: '📖 Full slideshow from a story or topic', vd_story_ph: 'e.g. A village boy\'s dream', vd_story_btn: '✨ Create scenes and pictures',
+    aud_unsupported: 'This audio format is not supported. Use MP3, M4A, WAV, AAC, OGG or FLAC.', aud_big: 'Audio is too large (about 14 MB max). Please trim it.',
+    aud_default: 'Listen to this audio carefully and explain everything in simple language: what it is about, the key points and useful details.',
+    vid_default: 'Analyse this video carefully and explain everything in simple language: what happens, what is said and the key points.',
+    file_unsupported: 'This file is not supported. Use a PDF, image, audio, video or text file.', file_reading: 'Reading the file…',
+    vd_decode: 'Could not take pictures from this video. Try another format (MP4).', vd_sampling: 'The video is large, so I am taking 12 pictures from it (no sound)…',
+    pdf_making: 'Creating the PDF…', pdf_saved: 'PDF downloaded — check your phone\'s Downloads folder', pdf_fail: 'Could not create the PDF', pdf_btn: '⬇ Download PDF', pdf_made: 'PDF is ready', pdf_page: 'Page', pdf_default_title: 'MATHA MOTA AI document',
     bk_title: 'Backup', bk_withkey: 'Include API key in backup', bk_export: '💾 Back up', bk_import: '📥 Restore',
     bk_hint: 'Chats, memory, reminders, planner and expenses are saved in one file. If you include the API key, do not share the file. After changing phones or clearing Chrome data you can restore everything from this file.',
     nav_video: 'Video', vd_title: 'Slideshow Video', vd_add_photo: '🖼️ Pictures from gallery', vd_add_audio: '🎵 Add music / voice',
@@ -531,10 +543,18 @@ function renderChat() {
     d.innerHTML = fmt((m.attach ? m.attach + ' ' : (m.hasImage ? '📷 ' : '')) + m.text);
     if (m.role !== 'user') {
       if (m.gen) d.appendChild(genBlock(m, i));
+      if (m.doc) {
+        const db = el('div', 'doc-box');
+        const dbtn = el('button', 'btn small', t('pdf_btn') + ': ' + m.doc.title);
+        dbtn.type = 'button'; dbtn.dataset.act = 'doc'; dbtn.dataset.i = i;
+        db.appendChild(dbtn);
+        d.appendChild(db);
+      }
       const a = el('div', 'msg-actions');
       const sp = el('button', null, '🔊'); sp.type = 'button'; sp.dataset.act = 'speak'; sp.dataset.i = i;
       const cp = el('button', null, '📋'); cp.type = 'button'; cp.dataset.act = 'copy'; cp.dataset.i = i;
-      a.append(sp, cp);
+      const pf = el('button', null, '📄'); pf.type = 'button'; pf.dataset.act = 'pdf'; pf.dataset.i = i;
+      a.append(sp, cp, pf);
       d.appendChild(a);
     }
     box.appendChild(d);
@@ -570,6 +590,8 @@ function buildSystem() {
     'Call save_memory only when the user explicitly asks you to remember something about them. Call add_task when the user wants a task or to-do added to their planner. ' +
     'Call generate_image when the user asks you to create, draw, generate or make an image, picture, photo, logo, poster or illustration; write its prompt in English with rich visual detail, translating from Bengali if needed. ' +
     'Call add_expense when the user says they spent money. Call get_weather when the user asks about the weather (pass city only if they name a place). You may set repeat to daily or weekly on create_reminder when the user asks for a repeating reminder. ' +
+    'Call create_pdf when the user asks for a PDF or any document, report, letter or CV to download; write the complete document text in content. ' +
+    'When the user sends a PDF, image, audio or video, analyse it carefully and explain everything clearly in simple language: a summary, the key points and important details; for audio say what is spoken, for video describe what happens. ' +
     'Never claim you did one of these things unless you called the tool. You may add a short friendly sentence in the user\'s language along with a tool call.';
   if (settings.useMemory && memories.length) {
     s += '\nThings the user saved for you to remember (use only when relevant):\n' +
@@ -583,6 +605,11 @@ function buildContents(img) {
   if (img && list.length) {
     const last = list[list.length - 1];
     if (img.kind === 'text') last.parts.push({ text: '[' + (img.name || 'file') + ']\n' + img.text });
+    else if (img.kind === 'frames') {
+      img.frames.forEach((f) => last.parts.push({ inlineData: { mimeType: f.mime, data: f.data } }));
+      last.parts.push({ text: 'The ' + img.frames.length + ' pictures above are frames sampled evenly from one video (about ' + Math.round(img.duration || 0) + ' seconds long, at ' +
+        img.frames.map((f) => fmtClock(f.t)).join(', ') + '). You cannot hear its sound. Analyse the video from these frames in order.' });
+    }
     else last.parts.push({ inlineData: { mimeType: img.mime, data: img.data } });
   }
   return list;
@@ -662,9 +689,22 @@ TOOLS[0].functionDeclarations.push(
   }
 );
 
-async function askGemini(contents, system, withTools, extra) {
+TOOLS[0].functionDeclarations.push({
+  name: 'create_pdf',
+  description: 'Create a PDF document for the user to download. Use when the user asks for a PDF, report, letter, CV, notes, essay or any document file. Write the complete document in content.',
+  parameters: {
+    type: 'object',
+    properties: {
+      title: { type: 'string', description: 'Document title in the user\'s language' },
+      content: { type: 'string', description: 'Full document text. Use simple formatting only: "# " heading, "## " subheading, "- " bullets, "1. " numbered items, blank line between paragraphs. No tables.' }
+    },
+    required: ['title', 'content']
+  }
+});
+
+async function askGemini(contents, system, withTools, extra, timeoutMs) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 45000);
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs || 45000);
   const body = { systemInstruction: { parts: [{ text: system }] }, contents };
   if (withTools) body.tools = TOOLS;
   if (extra) Object.assign(body, extra);
@@ -881,7 +921,7 @@ function renderPreview() {
   } else {
     $('#imgThumb').removeAttribute('src');
     $('#imgThumb').classList.add('hidden');
-    $('#fileName').textContent = '📄 ' + (pendingImage.name || '');
+    $('#fileName').textContent = attachLabel(pendingImage);
   }
   box.classList.remove('hidden');
 }
@@ -934,8 +974,8 @@ async function send(text) {
   busy = true;
   $('#sendBtn').disabled = true;
   stopSpeak();
-  const attach = img ? (!img.kind || img.kind === 'image' ? '📷' : '📄 ' + (img.name || '')) : '';
-  const defText = img && img.kind && img.kind !== 'image' ? t('file_default') : t('img_default');
+  const attach = img ? attachLabel(img) : '';
+  const defText = defaultPromptFor(img);
   chat.push({ role: 'user', text: text || defText, hasImage: !!img, attach, ts: Date.now() });
   saveChat();
   renderChat();
@@ -946,18 +986,27 @@ async function send(text) {
   setState('thinking');
   showTyping();
   try {
-    const r = await askGemini(buildContents(img), buildSystem(), true);
+    const heavy = img && ['pdf', 'audio', 'video', 'frames'].indexOf(img.kind) >= 0;
+    const r = await askGemini(buildContents(img), buildSystem(), true, null, heavy ? 150000 : 45000);
     const notes = [];
     let genReq = '';
+    let docReq = null;
     for (const c of r.calls) {
       if (c.name === 'generate_image') genReq = String((c.args && c.args.prompt) || '').trim().slice(0, 900);
-      else notes.push(await runAction(c));
+      else if (c.name === 'create_pdf') {
+        const dt = String((c.args && c.args.title) || '').trim().slice(0, 100);
+        const dc = String((c.args && c.args.content) || '').trim().slice(0, 20000);
+        if (dc) docReq = { title: dt || t('pdf_default_title'), content: dc };
+        else notes.push('⚠️ ' + t('act_bad'));
+      } else notes.push(await runAction(c));
     }
     let out = [r.text].concat(notes).filter(Boolean).join('\n\n');
     if (!out && genReq) out = '🎨 ' + t('img_ok');
+    if (!out && docReq) out = '📄 ' + t('pdf_made') + ': ' + docReq.title;
     if (!out) throw new Error(t('err_empty'));
     const msg = { role: 'model', text: out, ts: Date.now() };
     if (genReq) msg.gen = { prompt: genReq, state: 'loading' };
+    if (docReq) msg.doc = docReq;
     chat.push(msg);
     saveChat();
     hideTyping();
@@ -1652,22 +1701,117 @@ function readAsDataURL(file) {
     fr.readAsDataURL(file);
   });
 }
+/* ---------- Media analysis: audio / video / PDF / text (v1.5) ---------- */
+const INLINE_MAX = 14 * 1024 * 1024; // base64 inflates ~33%, the API request limit is 20 MB
+const EXT_MIME = { mp3: 'audio/mp3', m4a: 'audio/m4a', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/opus', flac: 'audio/flac',
+  mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mpeg: 'video/mpeg', mpg: 'video/mpg', '3gp': 'video/3gpp', wmv: 'video/wmv', avi: 'video/avi', flv: 'video/x-flv',
+  pdf: 'application/pdf', txt: 'text/plain', md: 'text/plain', csv: 'text/plain', json: 'text/plain', log: 'text/plain' };
+const AUDIO_OK = ['audio/mp3', 'audio/mpeg', 'audio/mpga', 'audio/m4a', 'audio/mp4', 'audio/aac', 'audio/wav', 'audio/ogg', 'audio/opus', 'audio/flac', 'audio/webm', 'audio/pcm'];
+const VIDEO_OK = ['video/mp4', 'video/mpeg', 'video/mpg', 'video/quicktime', 'video/webm', 'video/wmv', 'video/3gpp', 'video/x-flv', 'video/avi'];
+
+function mimeOf(file) {
+  let m = String((file && file.type) || '').toLowerCase();
+  const ext = String((file && file.name) || '').split('.').pop().toLowerCase();
+  if (m === 'audio/x-m4a') m = 'audio/m4a';
+  if (m === 'audio/x-wav' || m === 'audio/wave') m = 'audio/wav';
+  if (m === 'video/x-m4v') m = 'video/mp4';
+  if (!m || m === 'application/octet-stream') m = EXT_MIME[ext] || '';
+  return m;
+}
+function attachLabel(img) {
+  if (!img) return '';
+  const nm = img.name ? ' ' + img.name : '';
+  if (!img.kind || img.kind === 'image') return '📷';
+  if (img.kind === 'audio') return '🎵' + nm;
+  if (img.kind === 'video') return '🎬' + nm;
+  if (img.kind === 'frames') return '🎞️' + nm + ' (' + n((img.frames || []).length) + ')';
+  return '📄' + nm;
+}
+function defaultPromptFor(img) {
+  if (!img || !img.kind || img.kind === 'image') return t('img_default');
+  if (img.kind === 'audio') return t('aud_default');
+  if (img.kind === 'video' || img.kind === 'frames') return t('vid_default');
+  return t('file_default');
+}
+function fmtClock(sec) { const s = Math.max(0, Math.round(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+async function sampleVideoFrames(file, count) {
+  const url = URL.createObjectURL(file);
+  const v = document.createElement('video');
+  v.muted = true;
+  v.playsInline = true;
+  v.preload = 'auto';
+  try {
+    await new Promise((res, rej) => {
+      const to = setTimeout(() => rej(new Error(t('vd_decode'))), 20000);
+      v.onloadedmetadata = () => { clearTimeout(to); res(); };
+      v.onerror = () => { clearTimeout(to); rej(new Error(t('vd_decode'))); };
+      v.src = url;
+    });
+    const dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+    if (!dur || !v.videoWidth) throw new Error(t('vd_decode'));
+    const sc = Math.min(1, 768 / Math.max(v.videoWidth, v.videoHeight));
+    const cw = Math.max(1, Math.round(v.videoWidth * sc));
+    const ch = Math.max(1, Math.round(v.videoHeight * sc));
+    const cv = document.createElement('canvas');
+    cv.width = cw;
+    cv.height = ch;
+    const g = cv.getContext('2d');
+    const frames = [];
+    for (let i = 0; i < count; i++) {
+      const tm = Math.max(0, Math.min(dur - 0.05, (dur * (i + 0.5)) / count));
+      await new Promise((res, rej) => {
+        const to = setTimeout(() => rej(new Error(t('vd_decode'))), 15000);
+        v.onseeked = () => { clearTimeout(to); res(); };
+        v.currentTime = tm;
+      });
+      g.drawImage(v, 0, 0, cw, ch);
+      frames.push({ mime: 'image/jpeg', data: cv.toDataURL('image/jpeg', 0.8).split(',')[1], t: tm });
+    }
+    return { frames, duration: dur };
+  } finally {
+    try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ }
+  }
+}
+
 async function onPickFile(ev) {
   const file = ev.target.files && ev.target.files[0];
   ev.target.value = '';
   if (!file) return;
-  if (file.size > 10 * 1024 * 1024) { toast(t('file_big')); return; }
+  const mime = mimeOf(file);
+  const ext = String(file.name || '').split('.').pop().toLowerCase();
   try {
-    if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+    if (mime === 'application/pdf') {
+      if (file.size > INLINE_MAX) { toast(t('file_big'), 5000); return; }
+      toast(t('file_reading'));
       const du = await readAsDataURL(file);
-      pendingImage = { kind: 'pdf', mime: 'application/pdf', data: String(du).split(',')[1], name: file.name };
-    } else {
+      pendingImage = { kind: 'pdf', mime, data: String(du).split(',')[1], name: file.name };
+    } else if (mime.indexOf('audio/') === 0) {
+      if (AUDIO_OK.indexOf(mime) < 0) { toast(t('aud_unsupported'), 6000); return; }
+      if (file.size > INLINE_MAX) { toast(t('aud_big'), 6000); return; }
+      toast(t('file_reading'));
+      const du = await readAsDataURL(file);
+      pendingImage = { kind: 'audio', mime, data: String(du).split(',')[1], name: file.name };
+    } else if (mime.indexOf('video/') === 0) {
+      if (VIDEO_OK.indexOf(mime) >= 0 && file.size <= INLINE_MAX) {
+        toast(t('file_reading'));
+        const du = await readAsDataURL(file);
+        pendingImage = { kind: 'video', mime, data: String(du).split(',')[1], name: file.name };
+      } else {
+        toast(t('vd_sampling'), 6000);
+        const r = await sampleVideoFrames(file, 12);
+        pendingImage = { kind: 'frames', name: file.name, frames: r.frames, duration: r.duration };
+      }
+    } else if (mime.indexOf('text/') === 0 || ['txt', 'md', 'csv', 'json', 'log'].indexOf(ext) >= 0) {
       const txt = (await file.text()).slice(0, 40000);
       if (!txt.trim()) { toast(t('file_err')); return; }
       pendingImage = { kind: 'text', name: file.name, text: txt };
+    } else {
+      toast(t('file_unsupported'), 5000);
+      return;
     }
     renderPreview();
-  } catch (e) { toast(t('file_err')); }
+  } catch (e) { toast((e && e.message) || t('file_err'), 5000); }
 }
 
 /* ---------- Story to slideshow (v1.4) ---------- */
@@ -1728,6 +1872,125 @@ async function vdStory() {
   stat.textContent = '';
   btn.disabled = false;
   vd.story = false;
+}
+
+/* ---------- PDF creation (v1.5): pages drawn on a canvas, packed into a real PDF file ---------- */
+const PDF_FONT = '"Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+
+function layoutDoc(measure, title, content, W, H) {
+  const M = 110;
+  const usableW = W - 2 * M;
+  const bottom = H - M - 30;
+  const pages = [[]];
+  let y = M;
+  const cur = () => pages[pages.length - 1];
+  const need = (h) => { if (y + h > bottom && cur().length) { pages.push([]); y = M; } };
+  const addText = (text, o) => {
+    const font = (o.bold ? '700 ' : '400 ') + o.size + 'px ' + PDF_FONT;
+    const lines = wrapLines((x) => measure(x, font), text, usableW - (o.indent || 0));
+    const lh = Math.round(o.size * 1.5);
+    lines.forEach((ln, i) => {
+      need(lh + (i === 0 ? (o.keep || 0) : 0));
+      if (i === 0 && o.bullet) cur().push({ t: 'text', text: o.bullet, x: M + (o.bulletX || 0), y, font, color: o.color });
+      cur().push({ t: 'text', text: ln, x: o.center ? W / 2 : M + (o.indent || 0), y, font, color: o.color, align: o.center ? 'center' : 'left' });
+      y += lh;
+    });
+    y += o.gap || 0;
+  };
+  const strip = (s) => String(s).replace(/\*\*|__|`/g, '').trim();
+  addText(strip(title || ''), { size: 60, bold: true, color: '#0b3d91', center: true, gap: 8 });
+  need(30);
+  cur().push({ t: 'rect', x: M, y, w: usableW, h: 4, color: '#0b3d91' });
+  y += 20;
+  let dateStr = '';
+  try { dateStr = new Date().toLocaleDateString(settings.lang === 'bn' ? 'bn-BD' : 'en-GB', { dateStyle: 'long' }); } catch (e) { dateStr = ''; }
+  if (dateStr) addText(dateStr, { size: 26, color: '#666666', center: true, gap: 26 });
+  String(content || '').replace(/\r/g, '').split('\n').forEach((raw) => {
+    const line = raw.replace(/\s+$/, '');
+    if (!line.trim()) { y += 12; return; }
+    let m;
+    if ((m = line.match(/^\s*#{3,}\s+(.*)$/))) addText(strip(m[1]), { size: 38, bold: true, color: '#1a1a1a', keep: 80, gap: 6 });
+    else if ((m = line.match(/^\s*##\s+(.*)$/))) addText(strip(m[1]), { size: 44, bold: true, color: '#0b3d91', keep: 90, gap: 8 });
+    else if ((m = line.match(/^\s*#\s+(.*)$/))) addText(strip(m[1]), { size: 52, bold: true, color: '#0b3d91', keep: 100, gap: 10 });
+    else if ((m = line.match(/^\s*[-*•]\s+(.*)$/))) addText(strip(m[1]), { size: 34, color: '#111111', indent: 48, bullet: '•', bulletX: 14, gap: 4 });
+    else if ((m = line.match(/^\s*([0-9০-৯]+[.)])\s+(.*)$/))) addText(strip(m[2]), { size: 34, color: '#111111', indent: 60, bullet: m[1], bulletX: 0, gap: 4 });
+    else addText(strip(line), { size: 34, color: '#111111', gap: 8 });
+  });
+  pages.forEach((p, i) => {
+    p.push({ t: 'text', text: t('pdf_page') + ' ' + n(i + 1) + ' / ' + n(pages.length), x: W / 2, y: H - M + 10, font: '400 24px ' + PDF_FONT, color: '#888888', align: 'center' });
+  });
+  return pages;
+}
+function drawPage(g, cmds, W, H) {
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, W, H);
+  g.textBaseline = 'top';
+  cmds.forEach((c) => {
+    if (c.t === 'rect') { g.fillStyle = c.color; g.fillRect(c.x, c.y, c.w, c.h); }
+    else { g.font = c.font; g.fillStyle = c.color; g.textAlign = c.align || 'left'; g.fillText(c.text, c.x, c.y); }
+  });
+}
+function pdfFromJpegs(pages) {
+  const enc = new TextEncoder();
+  const parts = [];
+  let len = 0;
+  const offs = [];
+  const push = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (id) => { offs[id] = len; push(id + ' 0 obj\n'); };
+  const N = pages.length;
+  push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+  obj(1); push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  obj(2); push('<< /Type /Pages /Kids [' + pages.map((_, i) => (3 + 3 * i) + ' 0 R').join(' ') + '] /Count ' + N + ' >>\nendobj\n');
+  pages.forEach((p, i) => {
+    const pid = 3 + 3 * i, cid = pid + 1, iid = pid + 2;
+    obj(pid);
+    push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 ' + iid + ' 0 R >> >> /Contents ' + cid + ' 0 R >>\nendobj\n');
+    const cs = 'q 595 0 0 842 0 0 cm /Im0 Do Q';
+    obj(cid);
+    push('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream\nendobj\n');
+    obj(iid);
+    push('<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.data.length + ' >>\nstream\n');
+    push(p.data);
+    push('\nendstream\nendobj\n');
+  });
+  const total = 2 + 3 * N;
+  const xref = len;
+  let x = 'xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n';
+  for (let id = 1; id <= total; id++) x += String(offs[id]).padStart(10, '0') + ' 00000 n \n';
+  push(x + 'trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  const out = new Uint8Array(len);
+  let o = 0;
+  parts.forEach((b) => { out.set(b, o); o += b.length; });
+  return out;
+}
+async function makePdf(title, content) {
+  const W = 1240, H = 1754; // A4 at about 150 dpi
+  const cv = document.createElement('canvas');
+  cv.width = W;
+  cv.height = H;
+  const g = cv.getContext('2d');
+  const pages = layoutDoc((x, font) => { g.font = font; return g.measureText(x).width; }, title, content, W, H);
+  const jpegs = [];
+  for (const cmds of pages) {
+    drawPage(g, cmds, W, H);
+    const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.88));
+    if (!blob) throw new Error(t('pdf_fail'));
+    jpegs.push({ w: W, h: H, data: new Uint8Array(await blob.arrayBuffer()) });
+  }
+  return new Blob([pdfFromJpegs(jpegs)], { type: 'application/pdf' });
+}
+function safeFileName(s) {
+  const x = String(s || '').replace(/[\\/:*?"<>|\n\r\t]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+  return x || 'matha-mota';
+}
+async function savePdf(title, content) {
+  if (!String(content || '').trim()) { toast(t('pdf_fail')); return; }
+  toast(t('pdf_making'));
+  try {
+    const blob = await makePdf(title || t('pdf_default_title'), content);
+    downloadBlob(blob, safeFileName(title) + '.pdf');
+    toast(t('pdf_saved'), 5000);
+  } catch (e) { toast((e && e.message) || t('pdf_fail'), 5000); }
 }
 
 /* ---------- Planner ---------- */
@@ -1961,6 +2224,11 @@ function init() {
     if (b.dataset.act === 'speak') speak(m.text);
     if (b.dataset.act === 'copy') copyText(m.text);
     if (b.dataset.act === 'regen' && m.gen) makeImage(m);
+    if (b.dataset.act === 'doc' && m.doc) savePdf(m.doc.title, m.doc.content);
+    if (b.dataset.act === 'pdf') {
+      const cc = convs.find((x) => x.id === curConv);
+      savePdf((cc && cc.title) || titleOf(chat) || t('pdf_default_title'), m.text);
+    }
     if (b.dataset.act === 'save' && m.gen) saveImage(m);
   });
 
